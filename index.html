@@ -2,681 +2,938 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>廖梦可 | 视觉传达设计</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="Lynn — 视觉设计师作品集，专注于品牌设计、平面设计与UI设计">
+<title>Lynn — 视觉设计作品集</title>
 <style>
-/* ===== Reset & Variables ===== */
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#f3f5f8;--bg2:#e9eef3;--surface:rgba(255,255,255,.8);--text:#1e293b;--text2:#5a6c7d;--text3:#8a9aaa;
-  --accent:#8da7c4;--accent2:#6b8db5;--warm:#c49580;
-  --border:rgba(141,167,196,.22);--shadow-sm:0 1px 3px rgba(110,126,150,.04);
-  --shadow:0 4px 16px rgba(110,126,150,.06);--shadow-lg:0 12px 40px rgba(110,126,150,.1);
-  --radius:12px;--radius-lg:20px;--max-width:1140px;--nav-height:64px;
-  --font-cn:'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;
-  --font-en:'Inter','SF Pro Display',-apple-system,sans-serif;
-  --transition:0.4s cubic-bezier(.22,.61,.36,1);
-}
 html{scroll-behavior:smooth}
-body{font-family:var(--font-cn);color:var(--text);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
-a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
-button{cursor:pointer;border:none;font-family:inherit;font-size:inherit;background:none}ul{list-style:none}
-
-/* ===== 背景（纯静态渐变，零动画开销） ===== */
-body::before{content:'';position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:0;
-  background:radial-gradient(ellipse 400px 400px at 15% 5%,rgba(141,167,196,.1) 0%,transparent 70%),
-             radial-gradient(ellipse 300px 300px at 85% 95%,rgba(196,149,128,.07) 0%,transparent 70%),
-             radial-gradient(ellipse 240px 240px at 70% 55%,rgba(107,141,181,.06) 0%,transparent 70%),
-             radial-gradient(ellipse at 20% 0%,rgba(141,167,196,.08) 0%,transparent 50%),
-             radial-gradient(ellipse at 80% 100%,rgba(196,149,128,.05) 0%,transparent 50%)}
-@supports(inset:0){body::before{inset:0;top:auto;right:auto;bottom:auto;left:auto}}
-
-/* ===== 进度条 ===== */
-.scroll-progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--warm));z-index:1001;transform:translate3d(0,0,0)}
-
-/* ===== Container ===== */
-.container{max-width:var(--max-width);margin:0 auto;padding:0 40px;position:relative;z-index:1}
-
-/* ===== Nav（opaque背景，无backdrop-filter） ===== */
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-height);
-  background:rgba(243,245,248,.96);border-bottom:1px solid var(--border);transition:box-shadow .3s;
-  contain:layout style paint;transform:translate3d(0,0,0)}
-.nav.scrolled{box-shadow:0 1px 12px rgba(110,126,150,.04)}
-.nav .container{display:flex;align-items:center;justify-content:space-between;height:100%}
-.nav-logo{font-family:var(--font-en);font-size:20px;font-weight:700;letter-spacing:-.3px;
-  background:linear-gradient(135deg,var(--accent),var(--warm));
-  -webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;color:transparent}
-.nav-links{display:flex;gap:44px}
-.nav-links a{font-size:14px;font-weight:500;color:var(--text2);transition:color .3s;position:relative;padding:4px 0;letter-spacing:.3px}
-.nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:1.5px;
-  background:var(--accent);transform:scaleX(0);transition:transform .35s}
-.nav-links a:hover,.nav-links a.active{color:var(--accent2)}
-.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
-.nav-toggle{display:none;flex-direction:column;gap:4px;padding:4px}
-.nav-toggle span{display:block;width:22px;height:2px;background:var(--text);transition:all .3s}
-.nav-toggle.open span:nth-child(1){transform:rotate(45deg) translate(4px,4px)}
-.nav-toggle.open span:nth-child(2){opacity:0}
-.nav-toggle.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px)}
-
-/* ===== Hero ===== */
-.hero{min-height:92vh;display:flex;align-items:center;padding-top:var(--nav-height)}
-.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
-.hero-text{max-width:520px}
-.hero-label{display:inline-block;font-family:var(--font-en);font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;
-  color:var(--accent2);margin-bottom:40px}
-.hero h1{font-family:var(--font-cn);font-size:48px;font-weight:700;line-height:1.2;margin-bottom:24px}
-.hero h1 .en{font-family:var(--font-en);font-size:22px;font-weight:400;color:var(--text2);display:block;margin-bottom:8px;letter-spacing:0}
-.hero h1 .highlight{color:var(--accent2)}
-.hero-desc{font-size:16px;color:var(--text2);line-height:1.9;margin-bottom:32px}
-.hero-line{width:48px;height:2px;background:linear-gradient(90deg,var(--accent),var(--warm));margin-bottom:32px;border-radius:1px}
-.hero-stats{display:flex;gap:48px;margin-bottom:40px}
-.hero-stat .num{font-family:var(--font-en);font-size:44px;font-weight:700;color:var(--accent2);display:block;line-height:1}
-.hero-stat .label{font-size:13px;color:var(--text3);margin-top:6px;letter-spacing:.5px}
-.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
-
-/* 打字机 */
-.typewriter-wrap{display:flex;align-items:center;gap:8px;margin-bottom:32px;font-size:16px;color:var(--text2);min-height:26px}
-.typewriter-cursor{display:inline-block;width:1.5px;height:20px;background:var(--warm);animation:blink .8s step-end infinite}
-@keyframes blink{50%{opacity:0}}
-
-/* 按钮 */
-.btn{position:relative;overflow:hidden;padding:13px 28px;border-radius:8px;font-weight:600;font-size:14px;transition:all var(--transition);letter-spacing:.3px;display:inline-block}
-.btn-primary{background:var(--text);color:#fff}
-.btn-primary:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(107,141,181,.25)}
-.btn-outline{background:transparent;color:var(--text);border:1.5px solid rgba(30,41,59,.15)}
-.btn-outline:hover{border-color:var(--text);transform:translateY(-2px)}
-.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.3);transform:scale(0);animation:rippleEffect .7s ease-out;pointer-events:none}
-@keyframes rippleEffect{to{transform:scale(4);opacity:0}}
-
-/* Hero 视觉装饰 */
-.hero-visual{position:relative;display:flex;align-items:center;justify-content:center;height:440px;contain:layout style;will-change:transform;transform:translate3d(0,0,0)}
-.hero-visual *{pointer-events:none}
-.hero-gradient-orb{width:260px;height:260px;border-radius:50%;
-  background:linear-gradient(135deg,rgba(141,167,196,.25),rgba(196,149,128,.18),rgba(141,167,196,.1));
-  position:relative;z-index:1;box-shadow:0 0 120px rgba(141,167,196,.15);
-  animation:breathe 6s ease-in-out infinite;transform:translate3d(0,0,0)}
-@keyframes breathe{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(0,0,0) scale(1.04)}}
-.hero-ring{position:absolute;border-radius:50%;border:1px solid rgba(141,167,196,.2);animation:spinRing 40s linear infinite;transform:translate3d(0,0,0)}
-.hero-ring:nth-child(2){width:340px;height:340px}
-.hero-ring:nth-child(3){width:390px;height:390px;animation-duration:50s;animation-direction:reverse}
-.hero-ring:nth-child(4){width:200px;height:200px;border-style:dashed;animation-duration:28s;opacity:.15}
-@keyframes spinRing{to{transform:rotate(360deg)}}
-.hero-float{position:absolute;border-radius:6px;background:rgba(255,255,255,.7);
-  box-shadow:0 2px 8px rgba(110,126,150,.06);animation:floatBlock 6s ease-in-out infinite;transform:translate3d(0,0,0)}
-.hero-float:nth-child(6){width:44px;height:44px;top:8%;left:4%;animation-delay:0s;border-radius:12px}
-.hero-float:nth-child(7){width:30px;height:30px;bottom:15%;right:12%;animation-delay:2s;border-radius:8px}
-.hero-float:nth-child(8){width:22px;height:22px;top:52%;right:4%;animation-delay:4s;border-radius:5px}
-@keyframes floatBlock{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-10px,0)}}
-
-/* 火花粒子 —— 用 CSS transition 代替 @keyframes 中的 var()，全浏览器兼容 */
-.sparkle{position:absolute;pointer-events:none;width:4px;height:4px;border-radius:50%;
-  opacity:.8;transform:translate3d(0,0,0) scale(1);
-  transition:transform .8s cubic-bezier(.25,.46,.45,.94),opacity .8s ease-out}
-.sparkle.fly{opacity:0;transform:translate3d(var(--sx),var(--sy),0) scale(0)}
-
-/* ===== Section 通用 ===== */
-.section{padding:100px 0;position:relative;z-index:1}
-
-.section-header{margin-bottom:60px}
-.section-tag{font-family:var(--font-en);font-size:11px;font-weight:600;letter-spacing:4px;color:var(--accent2);text-transform:uppercase;margin-bottom:12px}
-.section-title{font-family:var(--font-cn);font-size:32px;font-weight:700;margin-bottom:16px;letter-spacing:.5px}
-.section-line{width:36px;height:2px;background:linear-gradient(90deg,var(--accent),var(--warm));margin-bottom:20px;border-radius:1px}
-.section-subtitle{font-size:15px;color:var(--text2);max-width:480px}
-
-/* ===== Works ===== */
-.filter-bar{display:flex;gap:8px;margin-bottom:48px;flex-wrap:wrap}
-.filter-btn{padding:8px 20px;border-radius:6px;font-size:13px;font-weight:500;color:var(--text2);
-  background:transparent;border:1px solid rgba(141,167,196,.2);transition:all var(--transition)}
-.filter-btn:hover{border-color:var(--accent);color:var(--accent2)}
-.filter-btn.active{background:var(--text);color:#fff;border-color:var(--text)}
-.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.portfolio-item{position:relative;border-radius:var(--radius);overflow:hidden;
-  background:var(--surface);border:1px solid var(--border);transition:all var(--transition);
-  transform:translate3d(0,0,0)}
-/* aspect-ratio 支持检测，不支持则用 padding-bottom hack */
-@supports(aspect-ratio:1){.portfolio-item{aspect-ratio:4/3}}
-@supports not (aspect-ratio:1){.portfolio-item{padding-bottom:75%}.portfolio-item>*:not(.portfolio-placeholder){position:absolute;top:0;right:0;bottom:0;left:0}}
-.portfolio-item:nth-child(1){grid-column:span 2;grid-row:span 2}
-@supports(aspect-ratio:1){.portfolio-item:nth-child(1){aspect-ratio:auto}}
-@supports not (aspect-ratio:1){.portfolio-item:nth-child(1){padding-bottom:0}}
-.portfolio-item:hover{transform:translate3d(0,-4px,0);box-shadow:var(--shadow-lg);border-color:rgba(141,167,196,.4)}
-.portfolio-item.hidden{display:none}
-.portfolio-placeholder{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;
-  font-size:52px;color:rgba(141,167,196,.15);background:linear-gradient(160deg,rgba(141,167,196,.04),rgba(196,149,128,.02));
-  transition:transform var(--transition)}
-.portfolio-item:hover .portfolio-placeholder{transform:scale(1.05)}
-.portfolio-overlay{position:absolute;top:0;right:0;bottom:0;left:0;
-  background:linear-gradient(to top,rgba(30,41,59,.92),transparent 45%);
-  display:flex;flex-direction:column;justify-content:flex-end;padding:28px;
-  opacity:0;transition:opacity var(--transition)}
-.portfolio-item:hover .portfolio-overlay{opacity:1}
-.portfolio-overlay h3{color:#fff;font-size:18px;font-weight:600;margin-bottom:6px}
-.portfolio-overlay span{color:rgba(255,255,255,.6);font-size:12px;letter-spacing:1px}
-.portfolio-overlay .hint{font-size:11px;color:rgba(255,255,255,.4);margin-top:8px;opacity:0;transition:opacity .3s .05s}
-.portfolio-item:hover .hint{opacity:1}
-
-/* ===== Modal ===== */
-.modal-overlay{position:fixed;top:0;right:0;bottom:0;left:0;z-index:200;background:rgba(30,41,59,.4);
-  display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .35s}
-@supports(inset:0){.modal-overlay{inset:0;top:auto;right:auto;bottom:auto;left:auto}}
-.modal-overlay.open{opacity:1;pointer-events:auto}
-.modal{background:#fff;border-radius:var(--radius-lg);max-width:640px;width:100%;max-height:85vh;overflow-y:auto;
-  -webkit-overflow-scrolling:touch;
-  box-shadow:var(--shadow-lg);border:1px solid var(--border);padding:44px;position:relative;
-  transform:translate3d(0,16px,0);transition:transform .35s}
-.modal-overlay.open .modal{transform:translate3d(0,0,0)}
-.modal-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;
-  background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:18px;
-  color:var(--text2);transition:all var(--transition);line-height:1}
-.modal-close:hover{background:var(--text);color:#fff}
-.modal-img{width:100%;height:220px;background:linear-gradient(160deg,rgba(141,167,196,.06),rgba(196,149,128,.04));
-  border-radius:8px;display:flex;align-items:center;justify-content:center;
-  font-size:64px;color:rgba(141,167,196,.15);margin-bottom:28px}
-.modal h2{font-size:24px;font-weight:700;margin-bottom:10px}
-.modal .modal-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
-.modal .modal-tags span{padding:5px 12px;background:rgba(141,167,196,.08);color:var(--accent2);border-radius:6px;font-size:11px;font-weight:500}
-.modal p{color:var(--text2);line-height:1.85;font-size:14px}
-
-/* ===== About ===== */
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
-.about-visual{display:flex;align-items:center;justify-content:center;position:relative;min-height:340px}
-.about-center{width:220px;height:220px;position:relative;z-index:1}
-.about-gradient{width:100%;height:100%;border-radius:50%;
-  background:linear-gradient(135deg,var(--accent),var(--warm));
-  box-shadow:0 8px 40px rgba(141,167,196,.2);
-  display:flex;align-items:center;justify-content:center;font-size:60px;color:#fff;transition:transform .4s}
-.about-gradient:hover{transform:scale(1.04)}
-.about-ring-outer{position:absolute;top:-20px;right:-20px;bottom:-20px;left:-20px;border-radius:50%;border:1px solid rgba(141,167,196,.2);
-  animation:spinRing 35s linear infinite;pointer-events:none;transform:translate3d(0,0,0)}
-.about-ring-inner{position:absolute;top:20px;right:20px;bottom:20px;left:20px;border-radius:50%;border:1px dashed rgba(141,167,196,.15);
-  animation:spinRing 28s linear infinite reverse;pointer-events:none;transform:translate3d(0,0,0)}
-.about-dot{position:absolute;border-radius:50%;background:var(--warm);animation:floatBlock 5s ease-in-out infinite;
-  pointer-events:none;transform:translate3d(0,0,0)}
-.about-dot:nth-child(4){width:10px;height:10px;top:-5px;left:30%;animation-delay:0s}
-.about-dot:nth-child(5){width:7px;height:7px;bottom:10px;right:25%;animation-delay:2s;background:var(--accent)}
-.about-dot:nth-child(6){width:5px;height:5px;top:45%;right:-8px;animation-delay:4s;background:var(--accent2)}
-.about-text h3{font-size:22px;font-weight:700;margin-bottom:20px;color:var(--text)}
-.about-text p{color:var(--text2);line-height:1.95;font-size:15px;margin-bottom:16px}
-.skill-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-.skill-tags span{padding:7px 16px;background:transparent;border:1px solid rgba(141,167,196,.2);border-radius:6px;font-size:12px;font-weight:500;color:var(--text2);transition:all var(--transition)}
-.skill-tags span:hover{border-color:var(--accent2);color:var(--accent2);background:rgba(141,167,196,.04)}
-
-/* ===== Contact ===== */
-.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.contact-card{padding:36px 24px;border-radius:var(--radius);text-align:center;
-  background:var(--surface);border:1px solid var(--border);transition:all var(--transition)}
-.contact-card:hover{transform:translate3d(0,-4px,0);box-shadow:var(--shadow);border-color:rgba(141,167,196,.3)}
-.contact-icon{font-size:28px;margin-bottom:16px;color:var(--accent2)}
-.contact-card h4{font-size:15px;font-weight:600;margin-bottom:8px}
-.contact-card p{font-size:13px;color:var(--text2);line-height:1.6}
-.contact-card a{color:var(--accent2);font-weight:500;transition:color .3s}
-.contact-card a:hover{color:var(--warm)}
-
-/* ===== CTA ===== */
-.cta-banner{margin-top:60px;padding:56px 48px;border-radius:var(--radius-lg);text-align:center;
-  background:linear-gradient(160deg,rgba(141,167,196,.08),rgba(196,149,128,.05));
-  border:1px solid var(--border);position:relative;overflow:hidden}
-.cta-banner::before{content:'';position:absolute;top:0;right:0;bottom:0;left:0;
-  background:radial-gradient(ellipse at 20% 50%,rgba(141,167,196,.06),transparent 60%),
-             radial-gradient(ellipse at 80% 50%,rgba(196,149,128,.04),transparent 60%);
-  pointer-events:none}
-.cta-banner h3{font-size:26px;font-weight:700;margin-bottom:12px;position:relative}
-.cta-banner p{color:var(--text2);margin-bottom:24px;position:relative;font-size:15px}
-
-/* ===== Footer ===== */
-.footer{padding:40px 0;border-top:1px solid var(--border);position:relative;z-index:1}
-.footer .container{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--text3)}
-.footer .copy{font-family:var(--font-en)}
-
-/* ===== 回顶部 ===== */
-.back-to-top{position:fixed;bottom:28px;right:28px;z-index:99;width:44px;height:44px;border-radius:50%;
-  background:#fff;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;
-  font-size:16px;color:var(--text);opacity:0;transform:translate3d(0,16px,0);transition:all var(--transition);
-  box-shadow:var(--shadow-sm);line-height:1}
-.back-to-top.visible{opacity:1;transform:translate3d(0,0,0)}
-.back-to-top:hover{background:var(--text);color:#fff;border-color:var(--text)}
-
-/* ===== 入场动画 ===== */
-.fade-in{opacity:0;transform:translate3d(0,24px,0);transition:all .7s cubic-bezier(.22,.61,.36,1)}
-.fade-in.visible{opacity:1;transform:translate3d(0,0,0)}
-.d1{transition-delay:.05s}.d2{transition-delay:.1s}.d3{transition-delay:.15s}.d4{transition-delay:.2s}
-
-/* ===== 性能/无障碍 ===== */
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+  color:#4b5b6b;
+  background:linear-gradient(170deg, #d6e4f4 0%, #ddd7f1 30%, #ecdbeb 60%, #dce8f4 100%);
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.7;
+  position:relative;
 }
 
-/* ===== 响应式 ===== */
+/* ============================================================
+   BACKGROUND AMBIENT LAYERS
+   ============================================================ */
+
+/* Subtle light beams — soft radial gradients, no blur, no animation */
+body::before{
+  content:'';
+  position:fixed;
+  top:0;right:0;bottom:0;left:0;
+  pointer-events:none;
+  z-index:0;
+  background:
+    radial-gradient(ellipse 800px 600px at 15% 10%, rgba(255,255,255,.18) 0%, transparent 70%),
+    radial-gradient(ellipse 600px 500px at 80% 70%, rgba(220,210,240,.12) 0%, transparent 70%),
+    radial-gradient(ellipse 500px 400px at 60% 30%, rgba(200,220,245,.10) 0%, transparent 70%);
+}
+
+/* ============================================================
+   CLOUDS — pure CSS, zero filter, GPU-friendly
+   ============================================================ */
+.clouds{
+  position:fixed;
+  top:0;right:0;bottom:0;left:0;
+  pointer-events:none;
+  z-index:1;
+  overflow:hidden;
+}
+
+/* Cloud base — rounded pill, flat bottom illusion via overflow */
+.cloud{
+  position:absolute;
+  background:rgba(255,255,255,.72);
+  border-radius:100px;
+  will-change:transform;
+}
+/* Cloud puffs on top */
+.cloud::before,
+.cloud::after{
+  content:'';
+  position:absolute;
+  background:inherit;
+  border-radius:50%;
+}
+/* ---- Size variants ---- */
+.cloud-lg{width:260px;height:50px;}
+.cloud-lg::before{width:85px;height:85px;top:-45px;left:40px;}
+.cloud-lg::after{width:120px;height:120px;top:-65px;left:110px;}
+
+.cloud-md{width:180px;height:38px;}
+.cloud-md::before{width:60px;height:60px;top:-32px;left:30px;}
+.cloud-md::after{width:85px;height:85px;top:-48px;left:80px;}
+
+.cloud-sm{width:110px;height:26px;}
+.cloud-sm::before{width:36px;height:36px;top:-18px;left:18px;}
+.cloud-sm::after{width:50px;height:50px;top:-28px;left:50px;}
+
+/* Cloud animation — translateX only, GPU composited */
+@keyframes cloudDrift{
+  from{transform:translate3d(-45vw,0,0)}
+  to{transform:translate3d(115vw,0,0)}
+}
+
+/* Soft pulse for select clouds (slow morphing feel) */
+@keyframes cloudPulse{
+  0%,100%{transform:translate3d(0,0,0) scale(1,1)}
+  50%{transform:translate3d(0,0,0) scale(1.04,.96)}
+}
+
+/* ---- Individual cloud positions & speeds ---- */
+.c1{top:6%;animation:cloudDrift 68s linear infinite;}
+.c2{top:18%;animation:cloudDrift 52s linear infinite;animation-delay:-20s;}
+.c3{top:32%;animation:cloudDrift 44s linear infinite;animation-delay:-35s;}
+.c4{top:52%;animation:cloudDrift 75s linear infinite;animation-delay:-8s;}
+.c5{top:68%;animation:cloudDrift 38s linear infinite;animation-delay:-28s;}
+.c6{top:80%;animation:cloudDrift 58s linear infinite;animation-delay:-42s;}
+/* Higher altitude — smaller, faster */
+.c7{top:12%;animation:cloudDrift 32s linear infinite;animation-delay:-15s;}
+.c8{top:42%;animation:cloudDrift 36s linear infinite;animation-delay:-5s;}
+
+/* ============================================================
+   FLOATING DUST PARTICLES — single-element box-shadow trick
+   ============================================================ */
+.dust{
+  position:fixed;
+  top:0;right:0;bottom:0;left:0;
+  pointer-events:none;
+  z-index:2;
+}
+.dust::before{
+  content:'';
+  position:absolute;
+  width:2px;height:2px;
+  border-radius:50%;
+  background:rgba(255,255,255,.5);
+  box-shadow:
+    80px 120px 0 1px rgba(255,255,255,.35),
+    200px 60px 0 1px rgba(255,255,255,.4),
+    350px 200px 0 1px rgba(255,255,255,.3),
+    500px 80px 0 1px rgba(255,255,255,.35),
+    650px 300px 0 1px rgba(255,255,255,.25),
+    800px 150px 0 1px rgba(255,255,255,.3),
+    950px 250px 0 1px rgba(255,255,255,.2),
+    1100px 100px 0 1px rgba(255,255,255,.35),
+    150px 350px 0 1px rgba(255,255,255,.25),
+    420px 400px 0 1px rgba(255,255,255,.2),
+    700px 500px 0 1px rgba(255,255,255,.3),
+    880px 380px 0 1px rgba(255,255,255,.25),
+    1050px 420px 0 1px rgba(255,255,255,.2),
+    120px 500px 0 1px rgba(255,255,255,.2),
+    550px 550px 0 1px rgba(255,255,255,.15);
+  animation:dustFloat 28s ease-in-out infinite;
+  will-change:transform;
+}
+@keyframes dustFloat{
+  0%{transform:translate3d(0,0,0)}
+  25%{transform:translate3d(40px,-90px,0)}
+  50%{transform:translate3d(80px,-30px,0)}
+  75%{transform:translate3d(30px,-100px,0)}
+  100%{transform:translate3d(0,0,0)}
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+nav{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:100;
+  padding:16px 40px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  transition:background .35s,box-shadow .35s;
+  contain:layout style;
+}
+nav.scrolled{
+  background:rgba(255,255,255,.75);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  box-shadow:0 1px 20px rgba(0,0,0,.04);
+}
+.nav-logo{font-size:1.25rem;font-weight:600;color:#4b5b6b;letter-spacing:.03em;text-decoration:none}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{
+  text-decoration:none;
+  color:#5a6a7a;
+  font-size:.9rem;
+  font-weight:500;
+  letter-spacing:.02em;
+  transition:color .25s;
+  position:relative;
+}
+.nav-links a::after{
+  content:'';
+  position:absolute;
+  bottom:-4px;left:0;
+  width:0;height:1.5px;
+  background:#8ba7c4;
+  border-radius:1px;
+  transition:width .3s;
+  will-change:width;
+}
+.nav-links a:hover::after,
+.nav-links a.active::after{width:100%}
+.nav-links a:hover{color:#3d5270}
+
+/* Mobile menu toggle */
+.nav-toggle{
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  background:none;
+  border:none;
+  cursor:pointer;
+  padding:4px;
+}
+.nav-toggle span{
+  display:block;
+  width:22px;height:2px;
+  background:#4b5b6b;
+  border-radius:1px;
+  transition:transform .3s,opacity .3s;
+}
+
+/* ============================================================
+   MAIN CONTENT WRAPPER
+   ============================================================ */
+main{position:relative;z-index:5}
+
+/* ============================================================
+   SECTION BASE
+   ============================================================ */
+.section{
+  padding:100px 40px;
+  position:relative;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding-top:80px;
+}
+.hero .tag{
+  display:inline-block;
+  font-size:.78rem;
+  font-weight:500;
+  letter-spacing:.08em;
+  color:#7b9fc4;
+  text-transform:uppercase;
+  margin-bottom:20px;
+  padding:6px 18px;
+  border:1px solid rgba(123,159,196,.25);
+  border-radius:30px;
+  background:rgba(255,255,255,.35);
+}
+.hero h1{
+  font-size:clamp(3.2rem,7vw,5.5rem);
+  font-weight:300;
+  color:#3a4f68;
+  letter-spacing:.04em;
+  margin-bottom:8px;
+  line-height:1.15;
+}
+.hero .subtitle{
+  font-size:clamp(1rem,2vw,1.25rem);
+  font-weight:400;
+  color:#6b7d8e;
+  letter-spacing:.06em;
+  margin-bottom:36px;
+}
+.hero .cta{
+  display:inline-block;
+  padding:12px 36px;
+  border-radius:40px;
+  background:rgba(255,255,255,.5);
+  border:1px solid rgba(123,159,196,.3);
+  color:#4b5b6b;
+  text-decoration:none;
+  font-size:.9rem;
+  font-weight:500;
+  letter-spacing:.03em;
+  transition:background .3s,box-shadow .3s,transform .3s;
+  will-change:transform;
+}
+.hero .cta:hover{
+  background:rgba(255,255,255,.7);
+  box-shadow:0 4px 20px rgba(123,159,196,.15);
+  transform:translate3d(0,-2px,0);
+}
+
+/* Hero decorative ring — slowly rotating */
+.hero-ring{
+  position:absolute;
+  width:320px;height:320px;
+  border-radius:50%;
+  border:1.5px solid rgba(180,200,220,.18);
+  top:50%;left:50%;
+  transform:translate3d(-50%,-50%,0);
+  animation:ringRotate 40s linear infinite;
+  pointer-events:none;
+  will-change:transform;
+  contain:layout style paint;
+}
+@keyframes ringRotate{
+  from{transform:translate3d(-50%,-50%,0) rotate(0deg)}
+  to{transform:translate3d(-50%,-50%,0) rotate(360deg)}
+}
+
+/* Hero breathing orb */
+.hero-orb{
+  position:absolute;
+  width:180px;height:180px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(200,215,235,.25) 0%, transparent 70%);
+  top:40%;left:50%;
+  transform:translate3d(-50%,-50%,0);
+  animation:orbBreathe 9s ease-in-out infinite;
+  pointer-events:none;
+  will-change:transform;
+  contain:layout style paint;
+}
+@keyframes orbBreathe{
+  0%,100%{transform:translate3d(-50%,-50%,0) scale(1);opacity:.6}
+  50%{transform:translate3d(-50%,-50%,0) scale(1.25);opacity:1}
+}
+
+/* ============================================================
+   WATER FLOW DIVIDER
+   ============================================================ */
+.flow{
+  position:relative;
+  height:56px;
+  overflow:hidden;
+  z-index:4;
+  margin-top:-1px;
+}
+.flow::before,
+.flow::after{
+  content:'';
+  position:absolute;
+  width:200%;
+  height:200%;
+  left:-50%;
+}
+.flow::before{
+  background:rgba(255,255,255,.10);
+  border-radius:42%;
+  animation:flowSpin 16s linear infinite;
+  top:-82%;
+}
+.flow::after{
+  background:rgba(255,255,255,.06);
+  border-radius:38%;
+  animation:flowSpin 11s linear infinite reverse;
+  top:-86%;
+}
+@keyframes flowSpin{
+  from{transform:translate3d(0,0,0) rotate(0deg)}
+  to{transform:translate3d(0,0,0) rotate(360deg)}
+}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about{text-align:center;max-width:700px;margin:0 auto}
+.about .section-label{
+  display:inline-block;
+  font-size:.72rem;
+  font-weight:600;
+  letter-spacing:.12em;
+  color:#8ba7c4;
+  text-transform:uppercase;
+  margin-bottom:16px;
+}
+.about h2{
+  font-size:clamp(1.8rem,3.5vw,2.4rem);
+  font-weight:300;
+  color:#3a4f68;
+  margin-bottom:24px;
+  letter-spacing:.03em;
+}
+.about p{
+  font-size:1rem;
+  color:#5a6a7a;
+  line-height:2;
+  max-width:560px;
+  margin:0 auto;
+}
+
+/* ============================================================
+   WORKS
+   ============================================================ */
+.works{max-width:1120px;margin:0 auto}
+.works .section-label{
+  display:block;
+  text-align:center;
+  font-size:.72rem;
+  font-weight:600;
+  letter-spacing:.12em;
+  color:#8ba7c4;
+  text-transform:uppercase;
+  margin-bottom:16px;
+}
+.works h2{
+  text-align:center;
+  font-size:clamp(1.8rem,3.5vw,2.4rem);
+  font-weight:300;
+  color:#3a4f68;
+  margin-bottom:40px;
+  letter-spacing:.03em;
+}
+
+/* Filter tabs */
+.filters{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:48px;
+}
+.filters button{
+  padding:8px 24px;
+  border-radius:30px;
+  border:1px solid rgba(123,159,196,.25);
+  background:rgba(255,255,255,.35);
+  color:#5a6a7a;
+  font-size:.82rem;
+  font-weight:500;
+  cursor:pointer;
+  letter-spacing:.03em;
+  transition:all .3s;
+  font-family:inherit;
+}
+.filters button:hover{
+  border-color:rgba(123,159,196,.5);
+  background:rgba(255,255,255,.55);
+}
+.filters button.active{
+  background:rgba(123,159,196,.15);
+  border-color:rgba(123,159,196,.4);
+  color:#3d5270;
+}
+
+/* Portfolio grid */
+.portfolio-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:28px;
+}
+
+/* Portfolio card */
+.p-card{
+  border-radius:16px;
+  overflow:hidden;
+  background:rgba(255,255,255,.45);
+  border:1px solid rgba(255,255,255,.5);
+  transition:transform .4s,box-shadow .4s;
+  cursor:pointer;
+  will-change:transform;
+  contain:layout style paint;
+}
+.p-card:hover{
+  transform:translate3d(0,-6px,0);
+  box-shadow:0 12px 40px rgba(100,120,150,.1);
+}
+.p-card .thumb{
+  aspect-ratio:4/3;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:2.5rem;
+  color:rgba(255,255,255,.7);
+  position:relative;
+  overflow:hidden;
+}
+/* Gradient thumbnails — each unique */
+.p-card .thumb.t1{background:linear-gradient(135deg,#d4e0ee,#c4d4e8)}
+.p-card .thumb.t2{background:linear-gradient(135deg,#e8dce6,#d8cee0)}
+.p-card .thumb.t3{background:linear-gradient(135deg,#dce4e8,#c8d8e4)}
+.p-card .thumb.t4{background:linear-gradient(135deg,#e4e0dc,#d8d4ce)}
+.p-card .thumb.t5{background:linear-gradient(135deg,#dce0e8,#ccd4e4)}
+.p-card .thumb.t6{background:linear-gradient(135deg,#e8e0e4,#dcd0d8)}
+/* Thumb icon */
+.p-card .thumb .icon{
+  width:56px;height:56px;
+  border-radius:50%;
+  background:rgba(255,255,255,.5);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.5rem;
+  transition:transform .4s;
+  will-change:transform;
+}
+.p-card:hover .thumb .icon{transform:scale(1.1)}
+.p-card .info{padding:20px 24px}
+.p-card .info h3{
+  font-size:1rem;
+  font-weight:600;
+  color:#3d4f68;
+  margin-bottom:4px;
+}
+.p-card .info .cat{
+  font-size:.78rem;
+  color:#8ba7c4;
+  font-weight:500;
+}
+
+/* ============================================================
+   SKILLS
+   ============================================================ */
+.skills{text-align:center;max-width:800px;margin:0 auto}
+.skills .section-label{
+  display:inline-block;
+  font-size:.72rem;
+  font-weight:600;
+  letter-spacing:.12em;
+  color:#8ba7c4;
+  text-transform:uppercase;
+  margin-bottom:16px;
+}
+.skills h2{
+  font-size:clamp(1.8rem,3.5vw,2.4rem);
+  font-weight:300;
+  color:#3a4f68;
+  margin-bottom:36px;
+  letter-spacing:.03em;
+}
+.skill-tags{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:14px;
+}
+.skill-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 22px;
+  border-radius:30px;
+  background:rgba(255,255,255,.45);
+  border:1px solid rgba(123,159,196,.2);
+  font-size:.88rem;
+  font-weight:500;
+  color:#4b5b6b;
+  letter-spacing:.03em;
+  transition:all .35s;
+}
+.skill-tag:hover{
+  background:rgba(255,255,255,.65);
+  border-color:rgba(123,159,196,.35);
+  transform:translate3d(0,-2px,0);
+}
+.skill-tag .dot{
+  width:8px;height:8px;
+  border-radius:50%;
+  background:#8ba7c4;
+  flex-shrink:0;
+}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact{text-align:center}
+.contact .section-label{
+  display:inline-block;
+  font-size:.72rem;
+  font-weight:600;
+  letter-spacing:.12em;
+  color:#8ba7c4;
+  text-transform:uppercase;
+  margin-bottom:16px;
+}
+.contact h2{
+  font-size:clamp(1.8rem,3.5vw,2.4rem);
+  font-weight:300;
+  color:#3a4f68;
+  margin-bottom:40px;
+  letter-spacing:.03em;
+}
+.contact-cards{
+  display:flex;
+  justify-content:center;
+  gap:24px;
+  flex-wrap:wrap;
+  max-width:600px;
+  margin:0 auto;
+}
+.contact-card{
+  flex:1;
+  min-width:220px;
+  max-width:280px;
+  padding:32px 24px;
+  border-radius:18px;
+  background:rgba(255,255,255,.45);
+  border:1px solid rgba(255,255,255,.5);
+  text-align:center;
+  transition:transform .35s,box-shadow .35s;
+  text-decoration:none;
+  color:inherit;
+  display:block;
+  will-change:transform;
+  contain:layout style paint;
+}
+.contact-card:hover{
+  transform:translate3d(0,-4px,0);
+  box-shadow:0 10px 30px rgba(100,120,150,.08);
+}
+.contact-card .c-icon{
+  font-size:1.8rem;
+  margin-bottom:12px;
+  display:block;
+}
+.contact-card .c-label{
+  font-size:.75rem;
+  font-weight:600;
+  letter-spacing:.08em;
+  color:#8ba7c4;
+  text-transform:uppercase;
+  margin-bottom:6px;
+}
+.contact-card .c-value{
+  font-size:1rem;
+  font-weight:500;
+  color:#3d4f68;
+  word-break:break-all;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{
+  text-align:center;
+  padding:40px;
+  color:#8ba7c4;
+  font-size:.78rem;
+  letter-spacing:.04em;
+  position:relative;
+  z-index:5;
+}
+
+/* ============================================================
+   SCROLL FADE-IN ANIMATIONS
+   ============================================================ */
+.fade-in{
+  opacity:0;
+  transform:translate3d(0,30px,0);
+  transition:opacity .7s ease-out,transform .7s ease-out;
+  will-change:transform,opacity;
+}
+.fade-in.visible{
+  opacity:1;
+  transform:translate3d(0,0,0);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
 @media(max-width:900px){
-  .hero-grid{grid-template-columns:1fr;gap:40px}
-  .hero h1{font-size:36px}.hero-visual{display:none}
-  .portfolio-grid{grid-template-columns:repeat(2,1fr)}
-  .portfolio-item:nth-child(1){grid-column:span 2}
-  @supports(aspect-ratio:1){.portfolio-item:nth-child(1){aspect-ratio:16/9}}
-  @supports not (aspect-ratio:1){.portfolio-item:nth-child(1){padding-bottom:56.25%}}
-  .about-grid{grid-template-columns:1fr;gap:48px}
-  .contact-grid{grid-template-columns:1fr}
-  .section{padding:70px 0}
-}
-@media(max-width:600px){
-  .nav-links{display:none;position:fixed;top:var(--nav-height);left:0;right:0;
-    background:rgba(243,245,248,.98);flex-direction:column;
-    padding:12px 24px;box-shadow:var(--shadow)}
-  .nav-links.open{display:flex}.nav-links a{padding:12px 0;border-bottom:1px solid var(--border)}
+  nav{padding:14px 20px}
+  .nav-links{display:none}
+  .nav-links.open{
+    display:flex;
+    flex-direction:column;
+    position:absolute;
+    top:60px;left:16px;right:16px;
+    background:rgba(255,255,255,.92);
+    -webkit-backdrop-filter:blur(16px);
+    backdrop-filter:blur(16px);
+    border-radius:14px;
+    padding:20px;
+    gap:18px;
+    box-shadow:0 8px 32px rgba(0,0,0,.06);
+  }
   .nav-toggle{display:flex}
-  .portfolio-grid{grid-template-columns:1fr}.portfolio-item:nth-child(1){grid-column:span 1}
-  @supports(aspect-ratio:1){.portfolio-item:nth-child(1){aspect-ratio:4/3}}
-  @supports not (aspect-ratio:1){.portfolio-item:nth-child(1){padding-bottom:75%}}
-  .hero h1{font-size:28px}.section{padding:50px 0}
-  .container{padding:0 20px}
-  .about-visual{min-height:240px}
-  .about-center{width:160px;height:160px}.about-gradient{font-size:44px}
+  .section{padding:70px 20px}
+  .hero{padding-top:60px;min-height:90vh}
+  .portfolio-grid{grid-template-columns:repeat(2,1fr);gap:16px}
+  .hero-ring{width:200px;height:200px}
+  .hero-orb{width:120px;height:120px}
+}
+
+@media(max-width:560px){
+  .hero h1{font-size:2.6rem}
+  .portfolio-grid{grid-template-columns:1fr}
+  .contact-cards{flex-direction:column;align-items:center}
+  .contact-card{max-width:100%;width:100%}
+  .filters{gap:8px}
+  .filters button{padding:7px 16px;font-size:.76rem}
 }
 </style>
 </head>
 <body>
 
-<!-- 背景（纯静态CSS渐变，零动画开销） -->
-<div class="scroll-progress" id="scrollProgress"></div>
-
-<!-- Nav -->
-<nav class="nav" id="nav">
-  <div class="container">
-    <a href="#" class="nav-logo">MENGKE LIAO</a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#works" class="active">作品</a></li>
-      <li><a href="#about">关于</a></li>
-      <li><a href="#contact">联系</a></li>
-    </ul>
-    <button class="nav-toggle" id="navToggle" aria-label="菜单"><span></span><span></span><span></span></button>
-  </div>
-</nav>
-
-<!-- Hero -->
-<section class="hero" id="heroSection">
-  <div class="container">
-    <div class="hero-grid">
-      <div class="hero-text fade-in">
-        <p class="hero-label">Visual Communication Design</p>
-        <h1><span class="en">廖梦可</span>Creative Designer<br>& <span class="highlight">Visual Storyteller</span></h1>
-        <div class="typewriter-wrap"><span id="typewriter"></span><span class="typewriter-cursor"></span></div>
-        <div class="hero-line"></div>
-        <p class="hero-desc">就读于湖北第二师范学院视觉传达设计专业，专注品牌视觉与数字设计。</p>
-        <div class="hero-stats">
-          <div class="hero-stat"><span class="num" data-target="2">0</span><span class="label">YRS EXP</span></div>
-          <div class="hero-stat"><span class="num" data-target="20">0</span><span class="label">PROJECTS</span></div>
-        </div>
-        <div class="hero-actions">
-          <a href="#works" class="btn btn-primary">查看作品</a>
-          <a href="#contact" class="btn btn-outline">联系我</a>
-        </div>
-      </div>
-      <div class="hero-visual fade-in" id="heroVisual">
-        <div class="hero-ring"></div><div class="hero-ring"></div><div class="hero-ring"></div>
-        <div class="hero-gradient-orb"></div>
-        <div class="hero-float"></div><div class="hero-float"></div><div class="hero-float"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Works -->
-<section class="section" id="works">
-  <div class="container">
-    <div class="section-header fade-in">
-      <p class="section-tag">Selected Works</p>
-      <h2 class="section-title">精选作品</h2>
-      <div class="section-line"></div>
-      <p class="section-subtitle">每一件作品都是一次探索。以下是我在不同设计领域的实践成果。</p>
-    </div>
-    <div class="filter-bar fade-in" id="filterBar">
-      <button class="filter-btn active" data-filter="all">全部</button>
-      <button class="filter-btn" data-filter="brand">品牌设计</button>
-      <button class="filter-btn" data-filter="poster">海报设计</button>
-      <button class="filter-btn" data-filter="ui">UI/UX</button>
-    </div>
-    <div class="portfolio-grid" id="portfolioGrid">
-      <div class="portfolio-item fade-in" data-category="brand" data-id="1">
-        <div class="portfolio-placeholder">🎨</div>
-        <div class="portfolio-overlay"><h3>品牌视觉识别系统</h3><span>BRAND · VI SYSTEM</span><span class="hint">查看详情 →</span></div>
-      </div>
-      <div class="portfolio-item fade-in d1" data-category="poster" data-id="2">
-        <div class="portfolio-placeholder">📐</div>
-        <div class="portfolio-overlay"><h3>城市文化推广海报</h3><span>POSTER · CULTURE</span><span class="hint">查看详情 →</span></div>
-      </div>
-      <div class="portfolio-item fade-in d1" data-category="ui" data-id="3">
-        <div class="portfolio-placeholder">📱</div>
-        <div class="portfolio-overlay"><h3>阅读App界面设计</h3><span>UI/UX · MOBILE</span><span class="hint">查看详情 →</span></div>
-      </div>
-      <div class="portfolio-item fade-in d2" data-category="brand" data-id="5">
-        <div class="portfolio-placeholder">🏷️</div>
-        <div class="portfolio-overlay"><h3>餐饮品牌包装设计</h3><span>BRAND · PACKAGING</span><span class="hint">查看详情 →</span></div>
-      </div>
-      <div class="portfolio-item fade-in d3" data-category="poster" data-id="6">
-        <div class="portfolio-placeholder">🖼️</div>
-        <div class="portfolio-overlay"><h3>校园活动主视觉</h3><span>POSTER · EVENT</span><span class="hint">查看详情 →</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- About -->
-<section class="section" id="about">
-  <div class="container">
-    <div class="section-header fade-in">
-      <p class="section-tag">About</p>
-      <h2 class="section-title">关于我</h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="about-grid">
-      <div class="about-visual fade-in">
-        <div class="about-center">
-          <div class="about-ring-outer"></div>
-          <div class="about-ring-inner"></div>
-          <div class="about-gradient">✦</div>
-          <div class="about-dot"></div><div class="about-dot"></div><div class="about-dot"></div>
-        </div>
-      </div>
-      <div class="about-text fade-in">
-        <h3>设计是一种策略性的沟通方式</h3>
-        <p>我是廖梦可，就读于湖北第二师范学院教育学院视觉传达设计专业。我相信好的设计兼具美感与功能性——它不应只是装饰，而应当有效地传达信息、讲述故事。</p>
-        <p>在学习与实践中，我享受从调研、构思到落地执行的全过程，也乐于尝试新的工具与方法。</p>
-        <div class="skill-tags">
-          <span>Photoshop</span><span>Illustrator</span><span>After Effects</span>
-          <span>CDR</span><span>C4D</span><span>XD</span><span>品牌设计</span><span>排版</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Contact -->
-<section class="section" id="contact" style="padding-top:0">
-  <div class="container">
-    <div class="section-header fade-in">
-      <p class="section-tag">Contact</p>
-      <h2 class="section-title">联系我</h2>
-      <div class="section-line"></div>
-      <p class="section-subtitle">如果你对我的作品感兴趣，或者有合作意向，欢迎联系。</p>
-    </div>
-    <div class="contact-grid fade-in">
-      <div class="contact-card">
-        <div class="contact-icon">✉️</div>
-        <h4>邮箱</h4>
-        <p><a href="mailto:your-email@example.com">your-email@example.com</a></p>
-      </div>
-      <div class="contact-card">
-        <div class="contact-icon">📱</div>
-        <h4>社交媒体</h4>
-        <p>小红书 / Behance</p>
-      </div>
-      <div class="contact-card">
-        <div class="contact-icon">📍</div>
-        <h4>所在地</h4>
-        <p>中国 武汉</p>
-      </div>
-    </div>
-    <div class="cta-banner fade-in">
-      <h3>一起创造更好的设计</h3>
-      <p>无论是一起做项目，还是单纯聊聊设计，都很欢迎。</p>
-      <a href="#contact" class="btn btn-primary">联络方式</a>
-    </div>
-  </div>
-</section>
-
-<!-- Footer -->
-<footer class="footer">
-  <div class="container">
-    <span class="copy">&copy; 2026</span>
-    <span>廖梦可 · 视觉传达设计</span>
-  </div>
-</footer>
-
-<!-- 回顶部 -->
-<button class="back-to-top" id="backToTop" aria-label="回到顶部">↑</button>
-
-<!-- Modal -->
-<div class="modal-overlay" id="modalOverlay">
-  <div class="modal">
-    <button class="modal-close" id="modalClose">&times;</button>
-    <div class="modal-img">🖼️</div>
-    <h2 id="modalTitle">项目标题</h2>
-    <div class="modal-tags" id="modalTags"></div>
-    <p id="modalDesc">项目描述将在此处显示。</p>
-  </div>
+<!-- ============================================================
+     CLOUDS LAYER
+     ============================================================ -->
+<div class="clouds">
+  <div class="cloud cloud-lg c1"></div>
+  <div class="cloud cloud-md c2"></div>
+  <div class="cloud cloud-sm c3"></div>
+  <div class="cloud cloud-lg c4"></div>
+  <div class="cloud cloud-md c5"></div>
+  <div class="cloud cloud-sm c6"></div>
+  <div class="cloud cloud-sm c7"></div>
+  <div class="cloud cloud-md c8"></div>
 </div>
 
+<!-- ============================================================
+     DUST LAYER
+     ============================================================ -->
+<div class="dust"></div>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">Lynn</a>
+  <button class="nav-toggle" id="navToggle" aria-label="菜单">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">关于</a></li>
+    <li><a href="#works">作品</a></li>
+    <li><a href="#skills">技能</a></li>
+    <li><a href="#contact">联系</a></li>
+  </ul>
+</nav>
+
+<!-- ============================================================
+     MAIN CONTENT
+     ============================================================ -->
+<main>
+
+  <!-- HERO -->
+  <section class="section hero" id="hero">
+    <div class="hero-ring"></div>
+    <div class="hero-orb"></div>
+    <span class="tag">Visual Designer</span>
+    <h1>Lynn</h1>
+    <p class="subtitle">用设计语言 · 讲述品牌故事</p>
+    <a href="#works" class="cta">浏览作品</a>
+  </section>
+
+  <!-- WATER FLOW -->
+  <div class="flow"></div>
+
+  <!-- ABOUT -->
+  <section class="section about fade-in" id="about">
+    <span class="section-label">About</span>
+    <h2>关于我</h2>
+    <p>我是一名视觉设计师，专注于品牌视觉、平面设计与数字界面设计。相信好的设计是沟通的桥梁——用简洁有力的视觉语言，为品牌赋予独特的生命力。在不断探索中，追求美学与功能的平衡。</p>
+  </section>
+
+  <!-- WATER FLOW -->
+  <div class="flow"></div>
+
+  <!-- WORKS -->
+  <section class="section works fade-in" id="works">
+    <span class="section-label">Works</span>
+    <h2>精选作品</h2>
+
+    <div class="filters" id="filters">
+      <button class="active" data-filter="all">全品类</button>
+      <button data-filter="graphic">平面设计</button>
+      <button data-filter="brand">品牌设计</button>
+      <button data-filter="ui">UI 设计</button>
+    </div>
+
+    <div class="portfolio-grid" id="portfolioGrid">
+      <div class="p-card" data-cat="brand">
+        <div class="thumb t1"><div class="icon">✦</div></div>
+        <div class="info"><h3>花间堂 · 品牌视觉</h3><span class="cat">品牌设计</span></div>
+      </div>
+      <div class="p-card" data-cat="graphic">
+        <div class="thumb t2"><div class="icon">◈</div></div>
+        <div class="info"><h3>春风集 · 系列海报</h3><span class="cat">平面设计</span></div>
+      </div>
+      <div class="p-card" data-cat="ui">
+        <div class="thumb t3"><div class="icon">◇</div></div>
+        <div class="info"><h3>轻芒阅读 · APP 界面</h3><span class="cat">UI 设计</span></div>
+      </div>
+      <div class="p-card" data-cat="brand">
+        <div class="thumb t4"><div class="icon">◆</div></div>
+        <div class="info"><h3>云栖 · VI 系统设计</h3><span class="cat">品牌设计</span></div>
+      </div>
+      <div class="p-card" data-cat="graphic">
+        <div class="thumb t5"><div class="icon">❖</div></div>
+        <div class="info"><h3>山语 · 包装设计</h3><span class="cat">平面设计</span></div>
+      </div>
+      <div class="p-card" data-cat="ui">
+        <div class="thumb t6"><div class="icon">◎</div></div>
+        <div class="info"><h3>简影 · 网页设计</h3><span class="cat">UI 设计</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WATER FLOW -->
+  <div class="flow"></div>
+
+  <!-- SKILLS -->
+  <section class="section skills fade-in" id="skills">
+    <span class="section-label">Skills</span>
+    <h2>设计工具</h2>
+    <div class="skill-tags">
+      <span class="skill-tag"><span class="dot"></span>Adobe Illustrator</span>
+      <span class="skill-tag"><span class="dot"></span>Adobe Photoshop</span>
+      <span class="skill-tag"><span class="dot"></span>After Effects</span>
+      <span class="skill-tag"><span class="dot"></span>CorelDRAW</span>
+      <span class="skill-tag"><span class="dot"></span>Cinema 4D</span>
+      <span class="skill-tag"><span class="dot"></span>Adobe XD</span>
+    </div>
+  </section>
+
+  <!-- WATER FLOW -->
+  <div class="flow"></div>
+
+  <!-- CONTACT -->
+  <section class="section contact fade-in" id="contact">
+    <span class="section-label">Contact</span>
+    <h2>联系我</h2>
+    <div class="contact-cards">
+      <a href="tel:18207139881" class="contact-card">
+        <span class="c-icon">📞</span>
+        <span class="c-label">电话</span>
+        <span class="c-value">18207139881</span>
+      </a>
+      <a href="mailto:3479485209@qq.com" class="contact-card">
+        <span class="c-icon">✉️</span>
+        <span class="c-label">邮箱</span>
+        <span class="c-value">3479485209@qq.com</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <p>&copy; 2026 Lynn · Design with purpose</p>
+</footer>
+
+<!-- ============================================================
+     SCRIPTS — minimal, no frameworks
+     ============================================================ -->
 <script>
-/* ============================================
-   跨浏览器优化 —— 保留全部创意交互
-   ============================================ */
+(function(){
+  'use strict';
 
-/* ---- Polyfills ---- */
-// IntersectionObserver (Safari<12.1, IE 全系)
-if(typeof IntersectionObserver==='undefined'){
-  (function(){var r=0;window.IntersectionObserver=function(cb,opts){var io=this;io._cb=cb;io._opts=opts||{};io._els=[];io._id=r++;io.observe=function(el){io._els.push(el)};io.unobserve=function(el){io._els=io._els.filter(function(e){return e!==el})};io.disconnect=function(){io._els=[]};setTimeout(function(){io._els.forEach(function(el){io._cb([{isIntersecting:true,target:el}])})},100)}})()
-}
-// Element.closest (IE 全系)
-if(!Element.prototype.closest){Element.prototype.closest=function(s){var el=this;while(el){if(el.matches(s))return el;el=el.parentElement}return null}}
-
-/* ---- 工具函数：rAF 节流包装 ---- */
-function rafThrottle(fn){var raf=null;return function(){var ctx=this,args=arguments;if(!raf)raf=requestAnimationFrame(function(){fn.apply(ctx,args);raf=null})}}
-
-/* ---- 进度条 ---- */
-var sp=document.getElementById('scrollProgress');
-window.addEventListener('scroll',rafThrottle(function(){
-  var docH=document.documentElement;var pct=window.pageYOffset/((docH.scrollHeight||docH.clientHeight)-window.innerHeight)*100;
-  sp.style.width=pct+'%';
-}),{passive:true});
-
-/* ---- 回顶部 ---- */
-var btt=document.getElementById('backToTop');
-window.addEventListener('scroll',rafThrottle(function(){
-  btt.classList.toggle('visible',window.pageYOffset>500);
-}),{passive:true});
-btt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
-
-/* ---- 导航滚动效果 ---- */
-var nav=document.getElementById('nav');
-window.addEventListener('scroll',rafThrottle(function(){
-  nav.classList.toggle('scrolled',window.pageYOffset>10);
-}),{passive:true});
-
-/* ---- 汉堡菜单 ---- */
-var nt=document.getElementById('navToggle'),nl=document.getElementById('navLinks');
-nt.addEventListener('click',function(){nl.classList.toggle('open');nt.classList.toggle('open')});
-// 点击链接关闭菜单
-nl.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nl.classList.remove('open');nt.classList.remove('open')})});
-
-/* ---- 导航高亮 ---- */
-var secs=document.querySelectorAll('section[id]'),navAs=document.querySelectorAll('.nav-links a');
-window.addEventListener('scroll',rafThrottle(function(){
-  var cur='',y=window.pageYOffset;
-  for(var i=0;i<secs.length;i++){if(y>=secs[i].offsetTop-120)cur=secs[i].getAttribute('id')}
-  for(var j=0;j<navAs.length;j++){navAs[j].classList.toggle('active',navAs[j].getAttribute('href')==='#'+cur)}
-}),{passive:true});
-
-/* ---- 入场动画（保留 IntersectionObserver） ---- */
-var fades=document.querySelectorAll('.fade-in');
-var obs=new IntersectionObserver(function(es){
-  for(var i=0;i<es.length;i++){if(es[i].isIntersecting){es[i].target.classList.add('visible');obs.unobserve(es[i].target)}}
-},{threshold:.1});
-for(var fi=0;fi<fades.length;fi++){obs.observe(fades[fi])}
-
-/* ---- 打字机 ---- */
-var tw=document.getElementById('typewriter');
-var phrases=['专注品牌视觉设计','热爱创意与排版','探索数字交互的可能'];
-var pi=0,ci=0,del=false;
-function typeLoop(){
-  var cur=phrases[pi];
-  if(del){tw.textContent=cur.substring(0,ci-1);ci--}
-  else{tw.textContent=cur.substring(0,ci+1);ci++}
-  var spd=del?35:75;
-  if(!del&&ci===cur.length){spd=1400;del=true}
-  else if(del&&ci===0){del=false;pi=(pi+1)%phrases.length;spd=250}
-  setTimeout(typeLoop,spd);
-}
-typeLoop();
-
-/* ---- 数字滚动 ---- */
-var sa=false;
-function animStats(timestamp,startTime){
-  if(!startTime)startTime=timestamp;
-  if(sa)return;
-  var nums=document.querySelectorAll('.hero-stat .num'),done=true;
-  for(var i=0;i<nums.length;i++){
-    var n=nums[i],t=+n.dataset.target,c=+n.textContent;
-    if(c<t){var step=Math.max(1,Math.ceil((t-c)/8));n.textContent=Math.min(c+step,t);done=false}
-  }
-  if(!done)requestAnimationFrame(function(ts){animStats(ts,startTime)});else sa=true;
-}
-var ho=new IntersectionObserver(function(es){if(es[0].isIntersecting){requestAnimationFrame(animStats);ho.unobserve(es[0].target)}},{threshold:.3});
-ho.observe(document.getElementById('heroSection'));
-
-/* ---- 水波纹 ---- */
-document.querySelectorAll('.btn').forEach(function(b){
-  b.addEventListener('click',function(e){
-    var r=document.createElement('span');r.className='ripple';
-    var re=this.getBoundingClientRect();
-    r.style.left=(e.clientX-re.left)+'px';r.style.top=(e.clientY-re.top)+'px';
-    r.style.width=r.style.height=Math.max(re.width,re.height)+'px';
-    this.appendChild(r);setTimeout(function(){r.remove()},700);
-  });
-});
-
-/* ---- 鼠标交互引擎：统一单 handler + 缓存 rect，避免 mousemove 时强制回流 ---- */
-var hv=document.getElementById('heroVisual');
-var pCards=document.querySelectorAll('.portfolio-item');
-var activeCard=null;                // 当前 hover 的卡片
-var cardRects=[];                   // 缓存所有卡片 rect
-var mouseRaf=null;                  // 统一 rAF 锁
-var mx=0,my=0;                      // 归一化鼠标坐标 [-0.5, 0.5]
-var rx=0,ry=0;                      // 归一化卡片内坐标（缓存）
-var isLarge=window.innerWidth>900;
-
-// 缓存所有卡片 rect（scroll/resize 时更新，mousemove 直接读缓存）
-function cacheCardRects(){
-  if(!isLarge)return;
-  cardRects=[];
-  for(var i=0;i<pCards.length;i++){cardRects.push(pCards[i].getBoundingClientRect())}
-}
-if(isLarge){
-  window.addEventListener('scroll',cacheCardRects,{passive:true});
-  window.addEventListener('resize',function(){
-    isLarge=window.innerWidth>900;
-    if(!isLarge){if(hv)hv.style.transform='';for(var i=0;i<pCards.length;i++)pCards[i].style.transform=''}
-    else cacheCardRects();
+  /* ---- Nav scroll state ---- */
+  var nav=document.getElementById('nav');
+  var scrollRAF=null;
+  window.addEventListener('scroll',function(){
+    if(!scrollRAF){
+      scrollRAF=requestAnimationFrame(function(){
+        nav.classList.toggle('scrolled',window.scrollY>60);
+        scrollRAF=null;
+      });
+    }
   },{passive:true});
-  cacheCardRects(); // 初始缓存
-}
 
-// 统一 mousemove handler —— 只有一处在帧内写 DOM
-document.addEventListener('mousemove',function(e){
-  mx=(e.clientX/window.innerWidth-.5)*10;
-  my=(e.clientY/window.innerHeight-.5)*10;
-  // 实时计算卡片内坐标（不调 getBoundingClientRect，读缓存 rect）
-  if(activeCard!==null&&cardRects[activeCard.idx]){
-    var r=cardRects[activeCard.idx];
-    rx=(e.clientX-r.left)/r.width-.5;
-    ry=(e.clientY-r.top)/r.height-.5;
+  /* ---- Mobile nav toggle ---- */
+  var navToggle=document.getElementById('navToggle');
+  var navLinks=document.getElementById('navLinks');
+  navToggle.addEventListener('click',function(){
+    navLinks.classList.toggle('open');
+  });
+  /* Close on link click */
+  var links=navLinks.querySelectorAll('a');
+  for(var i=0;i<links.length;i++){
+    links[i].addEventListener('click',function(){navLinks.classList.remove('open')});
   }
-  if(!mouseRaf)mouseRaf=requestAnimationFrame(applyMouseTransforms);
-},{passive:true});
 
-// 卡片 hover 跟踪
-for(var ci=0;ci<pCards.length;ci++){
-  (function(card,idx){
-    card.idx=idx;
-    card.addEventListener('mouseenter',function(){if(isLarge){activeCard=card;cacheCardRects()}});
-    card.addEventListener('mouseleave',function(){activeCard=null;card.style.transform=''});
-  })(pCards[ci],ci);
-}
+  /* ---- Portfolio filter ---- */
+  var filterBtns=document.querySelectorAll('#filters button');
+  var cards=document.querySelectorAll('#portfolioGrid .p-card');
 
-function applyMouseTransforms(){
-  mouseRaf=null;
-  // Hero 视差
-  if(hv&&isLarge){
-    hv.style.transform='perspective(600px) rotateY('+mx+'deg) rotateX('+(-my)+'deg)';
-  }
-  // 当前 hover 的卡片倾斜
-  if(activeCard&&isLarge){
-    activeCard.style.transform='perspective(500px) rotateY('+(rx*5)+'deg) rotateX('+(-ry*5)+'deg) translate3d(0,-4px,0)';
-  }
-}
-
-/* ---- 火花粒子 —— 用 transition 替代 @keyframes 中的 var()，全浏览器兼容 ---- */
-if(hv&&window.innerWidth>900){
-  hv.addEventListener('click',function(e){
-    var re=this.getBoundingClientRect();
-    var cx=e.clientX-re.left,cy=e.clientY-re.top;
-    var frag=document.createDocumentFragment();
-    for(var i=0;i<6;i++){
-      var sp=document.createElement('div');sp.className='sparkle';
-      var sx=(Math.random()-.5)*60,sy=(Math.random()-.5)*60;
-      var hue=Math.random()*50+190;
-      sp.style.cssText='left:'+cx+'px;top:'+cy+'px;background:hsl('+hue+',45%,68%);--sx:'+sx+'px;--sy:'+sy+'px';
-      frag.appendChild(sp);
+  function filterCards(cat){
+    for(var i=0;i<cards.length;i++){
+      var c=cards[i];
+      if(cat==='all'||c.getAttribute('data-cat')===cat){
+        c.style.display='';
+        /* Fade-in when re-showing */
+        c.style.opacity='0';
+        c.style.transform='translate3d(0,20px,0)';
+        c.style.transition='opacity .45s ease-out,transform .45s ease-out';
+        requestAnimationFrame(function(idx){
+          return function(){
+            cards[idx].style.opacity='1';
+            cards[idx].style.transform='translate3d(0,0,0)';
+          };
+        }(i));
+      }else{
+        c.style.display='none';
+      }
     }
-    this.appendChild(frag);
-    // 下一帧触发 transition
-    requestAnimationFrame(function(){
-      var sparkles=hv.querySelectorAll('.sparkle:not(.fly)');
-      for(var j=0;j<sparkles.length;j++){sparkles[j].classList.add('fly')}
+  }
+
+  for(var i=0;i<filterBtns.length;i++){
+    filterBtns[i].addEventListener('click',function(){
+      var cat=this.getAttribute('data-filter');
+      for(var j=0;j<filterBtns.length;j++)filterBtns[j].classList.remove('active');
+      this.classList.add('active');
+      filterCards(cat);
     });
-    setTimeout(function(){
-      var all=hv.querySelectorAll('.sparkle');
-      for(var k=0;k<all.length;k++){all[k].remove()}
-    },900);
-  });
-}
+  }
 
-/* ---- 筛选 ---- */
-var fbs=document.querySelectorAll('.filter-btn'),its=document.querySelectorAll('.portfolio-item');
-for(var fi=0;fi<fbs.length;fi++){
-  fbs[fi].addEventListener('click',function(){
-    for(var i=0;i<fbs.length;i++)fbs[i].classList.remove('active');
-    this.classList.add('active');
-    var f=this.dataset.filter;
-    for(var j=0;j<its.length;j++){
-      var item=its[j];
-      if(f==='all'||item.dataset.category===f){
-        item.classList.remove('hidden');
-        item.classList.remove('visible');
-        // 强制回流后添加动画
-        void item.offsetWidth;
-        item.classList.add('visible');
-      }else{item.classList.add('hidden')}
+  /* ---- Scroll fade-in (IntersectionObserver) ---- */
+  if('IntersectionObserver' in window){
+    var observer=new IntersectionObserver(function(entries){
+      for(var i=0;i<entries.length;i++){
+        if(entries[i].isIntersecting){
+          entries[i].target.classList.add('visible');
+        }
+      }
+    },{threshold:0.1});
+
+    var fadeEls=document.querySelectorAll('.fade-in');
+    for(var i=0;i<fadeEls.length;i++)observer.observe(fadeEls[i]);
+  }else{
+    /* Fallback: show immediately on older browsers */
+    var fadeEls=document.querySelectorAll('.fade-in');
+    for(var i=0;i<fadeEls.length;i++)fadeEls[i].classList.add('visible');
+  }
+
+  /* ---- Active nav link on scroll ---- */
+  var sections=document.querySelectorAll('section[id]');
+  var navAs=document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll',function(){
+    var scrollPos=window.scrollY+120;
+    for(var i=sections.length-1;i>=0;i--){
+      if(sections[i].offsetTop<=scrollPos){
+        var id=sections[i].getAttribute('id');
+        for(var j=0;j<navAs.length;j++){
+          navAs[j].classList.toggle('active',navAs[j].getAttribute('href')==='#'+id);
+        }
+        break;
+      }
     }
-  });
-}
+  },{passive:true});
 
-/* ---- 弹窗 ---- */
-var pData={
-  '1':{title:'品牌视觉识别系统',tags:['品牌设计','VI系统'],desc:'为某新消费品牌打造了完整的视觉识别系统，包括Logo设计、色彩体系、字体规范及应用延展。从品牌理念出发，通过几何语言传达简洁、温暖、可靠的品牌调性。'},
-  '2':{title:'城市文化推广海报',tags:['海报设计','城市文化'],desc:'以武汉城市文化为灵感来源，提取黄鹤楼、长江、樱花等城市符号进行解构重组。运用色彩对比与几何构图，呈现城市传统与现代交融的独特气质。'},
-  '3':{title:'阅读类App界面设计',tags:['UI/UX','移动端'],desc:'一款面向年轻用户群体的阅读App界面设计。聚焦沉浸式阅读体验，通过柔和的配色、舒适的排版与直观的交互动效，降低数字阅读的视觉疲劳。'},
-  '5':{title:'餐饮品牌包装设计',tags:['品牌设计','包装'],desc:'为地域特色小吃品牌设计的外卖包装系列。融合传统纹样与现代排版，兼顾美观性与实用性，在成本控制的前提下最大化品牌辨识度。'},
-  '6':{title:'校园文化活动主视觉',tags:['海报设计','活动'],desc:'为校园文化艺术节设计的主视觉海报及延展物料。以"生长"为核心概念，通过有机图形与渐变色营造青春活力氛围，统一应用于线上线下多触点。'}
-};
-var mo=document.getElementById('modalOverlay'),mc=document.getElementById('modalClose');
-var mti=document.getElementById('modalTitle'),mtg=document.getElementById('modalTags'),md=document.getElementById('modalDesc');
-for(var i=0;i<its.length;i++){
-  its[i].addEventListener('click',function(){
-    var id=this.dataset.id,data=pData[id];if(!data)return;
-    mti.textContent=data.title;mtg.innerHTML=data.tags.map(function(t){return'<span>'+t+'</span>'}).join('');md.textContent=data.desc;
-    mo.classList.add('open');document.body.style.overflow='hidden';
-  });
-}
-mc.addEventListener('click',closeModal);
-mo.addEventListener('click',function(e){if(e.target===mo)closeModal()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'||e.keyCode===27)closeModal()});
-function closeModal(){mo.classList.remove('open');document.body.style.overflow=''}
-
-/* ---- 自适应：窗口大小变化时清理 hero visual transform ---- */
-window.addEventListener('resize',function(){
-  if(hv&&window.innerWidth<=900&&hv.style.transform)hv.style.transform='';
-},{passive:true});
+})();
 </script>
+
 </body>
 </html>
