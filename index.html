@@ -50,56 +50,38 @@ body::before{
   overflow:hidden;
 }
 
-/* Cloud base — rounded pill, flat bottom illusion via overflow */
+/* Cloud wrapper — SVG inside, CSS transform on wrapper for GPU compositing */
 .cloud{
   position:absolute;
-  background:rgba(255,255,255,.72);
-  border-radius:100px;
   will-change:transform;
 }
-/* Cloud puffs on top */
-.cloud::before,
-.cloud::after{
-  content:'';
-  position:absolute;
-  background:inherit;
-  border-radius:50%;
+.cloud svg{
+  display:block;
+  width:100%;
+  height:auto;
+  opacity:.85;
 }
-/* ---- Size variants ---- */
-.cloud-lg{width:260px;height:50px;}
-.cloud-lg::before{width:85px;height:85px;top:-45px;left:40px;}
-.cloud-lg::after{width:120px;height:120px;top:-65px;left:110px;}
+/* ---- Size variants (responsive via clamp) ---- */
+.cloud-lg{width:clamp(260px,30vw,500px)}
+.cloud-md{width:clamp(150px,19vw,320px)}
+.cloud-sm{width:clamp(75px,11vw,170px)}
 
-.cloud-md{width:180px;height:38px;}
-.cloud-md::before{width:60px;height:60px;top:-32px;left:30px;}
-.cloud-md::after{width:85px;height:85px;top:-48px;left:80px;}
-
-.cloud-sm{width:110px;height:26px;}
-.cloud-sm::before{width:36px;height:36px;top:-18px;left:18px;}
-.cloud-sm::after{width:50px;height:50px;top:-28px;left:50px;}
-
-/* Cloud animation — translateX only, GPU composited */
+/* Cloud animation — translateX + subtle vertical bob, GPU only */
 @keyframes cloudDrift{
-  from{transform:translate3d(-45vw,0,0)}
-  to{transform:translate3d(115vw,0,0)}
-}
-
-/* Soft pulse for select clouds (slow morphing feel) */
-@keyframes cloudPulse{
-  0%,100%{transform:translate3d(0,0,0) scale(1,1)}
-  50%{transform:translate3d(0,0,0) scale(1.04,.96)}
+  0%{transform:translate3d(-50vw,0,0)}
+  25%{transform:translate3d(10vw,-14px,0)}
+  55%{transform:translate3d(55vw,6px,0)}
+  80%{transform:translate3d(88vw,-8px,0)}
+  100%{transform:translate3d(120vw,0,0)}
 }
 
 /* ---- Individual cloud positions & speeds ---- */
-.c1{top:6%;animation:cloudDrift 68s linear infinite;}
-.c2{top:18%;animation:cloudDrift 52s linear infinite;animation-delay:-20s;}
-.c3{top:32%;animation:cloudDrift 44s linear infinite;animation-delay:-35s;}
-.c4{top:52%;animation:cloudDrift 75s linear infinite;animation-delay:-8s;}
-.c5{top:68%;animation:cloudDrift 38s linear infinite;animation-delay:-28s;}
-.c6{top:80%;animation:cloudDrift 58s linear infinite;animation-delay:-42s;}
-/* Higher altitude — smaller, faster */
-.c7{top:12%;animation:cloudDrift 32s linear infinite;animation-delay:-15s;}
-.c8{top:42%;animation:cloudDrift 36s linear infinite;animation-delay:-5s;}
+.c1{top:5%;animation:cloudDrift 72s linear infinite;}
+.c2{top:18%;animation:cloudDrift 55s linear infinite;animation-delay:-22s;}
+.c3{top:35%;animation:cloudDrift 80s linear infinite;animation-delay:-38s;}
+.c4{top:56%;animation:cloudDrift 48s linear infinite;animation-delay:-14s;}
+.c5{top:14%;animation:cloudDrift 36s linear infinite;animation-delay:-26s;}
+.c6{top:72%;animation:cloudDrift 62s linear infinite;animation-delay:-46s;}
 
 /* ============================================================
    FLOATING DUST PARTICLES — single-element box-shadow trick
@@ -683,18 +665,90 @@ footer{
 </head>
 <body>
 
+<!-- Hidden SVG gradient definitions for volumetric clouds -->
+<svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+  <defs>
+    <radialGradient id="gc1" cx="38%" cy="28%" r="68%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.94"/>
+      <stop offset="25%" stop-color="#fff" stop-opacity="0.74"/>
+      <stop offset="50%" stop-color="#fff" stop-opacity="0.36"/>
+      <stop offset="75%" stop-color="#fff" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gc2" cx="55%" cy="32%" r="62%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.86"/>
+      <stop offset="28%" stop-color="#fff" stop-opacity="0.62"/>
+      <stop offset="54%" stop-color="#fff" stop-opacity="0.24"/>
+      <stop offset="78%" stop-color="#fff" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>
+
 <!-- ============================================================
-     CLOUDS LAYER
+     CLOUDS LAYER — SVG volumetric clouds
      ============================================================ -->
 <div class="clouds">
-  <div class="cloud cloud-lg c1"></div>
-  <div class="cloud cloud-md c2"></div>
-  <div class="cloud cloud-sm c3"></div>
-  <div class="cloud cloud-lg c4"></div>
-  <div class="cloud cloud-md c5"></div>
-  <div class="cloud cloud-sm c6"></div>
-  <div class="cloud cloud-sm c7"></div>
-  <div class="cloud cloud-md c8"></div>
+  <!-- 1. Huge cumulus — dominant, dense, slowly drifting -->
+  <div class="cloud cloud-lg c1">
+    <svg viewBox="0 0 500 220" preserveAspectRatio="none">
+      <ellipse cx="250" cy="165" rx="220" ry="42" fill="url(#gc1)"/>
+      <ellipse cx="110" cy="120" rx="72" ry="52" fill="url(#gc1)"/>
+      <ellipse cx="180" cy="85" rx="90" ry="62" fill="url(#gc1)"/>
+      <ellipse cx="280" cy="88" rx="88" ry="58" fill="url(#gc1)"/>
+      <ellipse cx="370" cy="125" rx="65" ry="42" fill="url(#gc1)"/>
+      <ellipse cx="55" cy="140" rx="48" ry="30" fill="url(#gc1)"/>
+    </svg>
+  </div>
+  <!-- 2. Medium scattered — uneven, breaking apart -->
+  <div class="cloud cloud-md c2">
+    <svg viewBox="0 0 340 160" preserveAspectRatio="none">
+      <ellipse cx="160" cy="118" rx="145" ry="32" fill="url(#gc2)"/>
+      <ellipse cx="70" cy="85" rx="55" ry="42" fill="url(#gc2)"/>
+      <ellipse cx="140" cy="62" rx="62" ry="48" fill="url(#gc2)"/>
+      <ellipse cx="230" cy="72" rx="52" ry="38" fill="url(#gc2)"/>
+      <ellipse cx="285" cy="98" rx="38" ry="26" fill="url(#gc2)"/>
+    </svg>
+  </div>
+  <!-- 3. Wide stratus layer — long, flat altitude -->
+  <div class="cloud cloud-lg c3">
+    <svg viewBox="0 0 460 140" preserveAspectRatio="none">
+      <ellipse cx="230" cy="100" rx="210" ry="32" fill="url(#gc1)"/>
+      <ellipse cx="100" cy="80" rx="80" ry="38" fill="url(#gc1)"/>
+      <ellipse cx="200" cy="66" rx="85" ry="42" fill="url(#gc1)"/>
+      <ellipse cx="330" cy="78" rx="70" ry="36" fill="url(#gc1)"/>
+      <ellipse cx="400" cy="90" rx="45" ry="25" fill="url(#gc1)"/>
+    </svg>
+  </div>
+  <!-- 4. Round puffy — compact, bright -->
+  <div class="cloud cloud-md c4">
+    <svg viewBox="0 0 300 180" preserveAspectRatio="none">
+      <ellipse cx="150" cy="135" rx="130" ry="38" fill="url(#gc2)"/>
+      <ellipse cx="80" cy="92" rx="60" ry="48" fill="url(#gc2)"/>
+      <ellipse cx="160" cy="72" rx="70" ry="55" fill="url(#gc2)"/>
+      <ellipse cx="240" cy="95" rx="50" ry="40" fill="url(#gc2)"/>
+      <ellipse cx="40" cy="115" rx="38" ry="28" fill="url(#gc2)"/>
+    </svg>
+  </div>
+  <!-- 5. Thin wispy — high altitude, sparse -->
+  <div class="cloud cloud-sm c5">
+    <svg viewBox="0 0 200 90" preserveAspectRatio="none">
+      <ellipse cx="100" cy="60" rx="90" ry="22" fill="url(#gc1)"/>
+      <ellipse cx="48" cy="45" rx="38" ry="25" fill="url(#gc1)"/>
+      <ellipse cx="105" cy="38" rx="42" ry="28" fill="url(#gc1)"/>
+      <ellipse cx="158" cy="50" rx="30" ry="20" fill="url(#gc1)"/>
+    </svg>
+  </div>
+  <!-- 6. Medium elongated — low, sweeping -->
+  <div class="cloud cloud-md c6">
+    <svg viewBox="0 0 330 150" preserveAspectRatio="none">
+      <ellipse cx="160" cy="110" rx="148" ry="34" fill="url(#gc2)"/>
+      <ellipse cx="70" cy="82" rx="58" ry="42" fill="url(#gc2)"/>
+      <ellipse cx="150" cy="62" rx="65" ry="48" fill="url(#gc2)"/>
+      <ellipse cx="250" cy="72" rx="55" ry="38" fill="url(#gc2)"/>
+      <ellipse cx="300" cy="95" rx="35" ry="24" fill="url(#gc2)"/>
+    </svg>
+  </div>
 </div>
 
 <!-- ============================================================
