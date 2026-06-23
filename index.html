@@ -18,41 +18,36 @@
   --transition:0.4s cubic-bezier(.22,.61,.36,1);
 }
 html{scroll-behavior:smooth}
-body{font-family:var(--font-cn);color:var(--text);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;cursor:none}
+body{font-family:var(--font-cn);color:var(--text);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
-button{cursor:none;border:none;font-family:inherit;font-size:inherit}ul{list-style:none}
+button{cursor:pointer;border:none;font-family:inherit;font-size:inherit}ul{list-style:none}
 
-/* 自定义光标 */
-.cursor{position:fixed;width:12px;height:12px;border-radius:50%;background:var(--accent2);pointer-events:none;z-index:9999;mix-blend-mode:difference;transition:width .3s,height .3s;transform:translate(-50%,-50%)}
-.cursor-dot{position:fixed;width:4px;height:4px;border-radius:50%;background:#fff;pointer-events:none;z-index:10000;transform:translate(-50%,-50%)}
-.cursor-ring{position:fixed;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--warm);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .4s,height .4s;opacity:.4}
-.cursor.hover{width:20px;height:20px;background:var(--warm)}.cursor-ring.hover{width:50px;height:50px;opacity:.7}
-.cursor-trail{position:fixed;pointer-events:none;z-index:9997}
-.trail-dot{position:absolute;border-radius:50%;background:var(--accent);opacity:.22;pointer-events:none}
-
-/* 背景 */
+/* ===== 背景（纯CSS，无JS） ===== */
 body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   background:radial-gradient(ellipse at 20% 0%,rgba(141,167,196,.08) 0%,transparent 50%),
-             radial-gradient(ellipse at 80% 100%,rgba(196,149,128,.05) 0%,transparent 50%);}
+             radial-gradient(ellipse at 80% 100%,rgba(196,149,128,.05) 0%,transparent 50%);
+  will-change:transform}
 
-.bg-mesh{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.3}
-.bg-mesh .orb{position:absolute;border-radius:50%;filter:blur(100px);animation:orbFloat 22s ease-in-out infinite}
-.bg-mesh .orb-1{width:480px;height:480px;background:radial-gradient(circle,rgba(141,167,196,.35),transparent 70%);top:-15%;left:-8%}
-.bg-mesh .orb-2{width:380px;height:380px;background:radial-gradient(circle,rgba(196,149,128,.25),transparent 70%);bottom:-12%;right:-6%;animation-delay:-9s}
-.bg-mesh .orb-3{width:300px;height:300px;background:radial-gradient(circle,rgba(107,141,181,.2),transparent 70%);top:55%;left:60%;animation-delay:-16s}
-@keyframes orbFloat{0%,100%{transform:translate(0,0)}25%{transform:translate(4%,-3%)}50%{transform:translate(-3%,1%)}75%{transform:translate(-2%,-4%)}}
+.bg-mesh{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.3;contain:layout style paint}
+.bg-mesh .orb{position:absolute;border-radius:50%;filter:blur(80px);animation:orbFloat 22s ease-in-out infinite;
+  will-change:transform;transform:translate3d(0,0,0)}
+.bg-mesh .orb-1{width:400px;height:400px;background:radial-gradient(circle,rgba(141,167,196,.3),transparent 70%);top:-10%;left:-5%}
+.bg-mesh .orb-2{width:300px;height:300px;background:radial-gradient(circle,rgba(196,149,128,.2),transparent 70%);bottom:-10%;right:-5%;animation-delay:-9s}
+.bg-mesh .orb-3{width:240px;height:240px;background:radial-gradient(circle,rgba(107,141,181,.15),transparent 70%);top:55%;left:65%;animation-delay:-16s}
+@keyframes orbFloat{0%,100%{transform:translate3d(0,0,0)}25%{transform:translate3d(3%,-2%,0)}50%{transform:translate3d(-2%,1%,0)}75%{transform:translate3d(-1%,-3%,0)}}
 
-/* 进度条 */
-.scroll-progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--warm));z-index:1001;transition:width .15s linear}
+/* ===== 进度条（rAF节流） ===== */
+.scroll-progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--warm));z-index:1001;
+  will-change:transform;transform:translate3d(0,0,0)}
 
 /* ===== Container ===== */
 .container{max-width:var(--max-width);margin:0 auto;padding:0 40px;position:relative;z-index:1}
 
-/* ===== Nav ===== */
+/* ===== Nav（无backdrop-filter，用opaque背景） ===== */
 .nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-height);
-  background:rgba(243,245,248,.75);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--border);transition:all .3s}
-.nav.scrolled{background:rgba(243,245,248,.9);box-shadow:0 1px 12px rgba(110,126,150,.04)}
+  background:rgba(243,245,248,.96);border-bottom:1px solid var(--border);transition:all .3s;
+  contain:layout style paint;will-change:transform;transform:translate3d(0,0,0)}
+.nav.scrolled{box-shadow:0 1px 12px rgba(110,126,150,.04)}
 .nav .container{display:flex;align-items:center;justify-content:space-between;height:100%}
 .nav-logo{font-family:var(--font-en);font-size:20px;font-weight:700;letter-spacing:-.3px;
   background:linear-gradient(135deg,var(--accent),var(--warm));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
@@ -62,13 +57,13 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   background:var(--accent);transform:scaleX(0);transition:transform .35s}
 .nav-links a:hover,.nav-links a.active{color:var(--accent2)}
 .nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
-.nav-toggle{display:none;flex-direction:column;gap:4px;background:none;padding:4px}
+.nav-toggle{display:none;flex-direction:column;gap:4px;background:none;padding:4px;cursor:pointer}
 .nav-toggle span{display:block;width:22px;height:2px;background:var(--text);transition:all .3s}
 .nav-toggle.open span:nth-child(1){transform:rotate(45deg) translate(4px,4px)}
 .nav-toggle.open span:nth-child(2){opacity:0}
 .nav-toggle.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px)}
 
-/* ===== Hero - 简洁大气 ===== */
+/* ===== Hero ===== */
 .hero{min-height:92vh;display:flex;align-items:center;padding-top:var(--nav-height)}
 .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
 .hero-text{max-width:520px}
@@ -90,7 +85,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 @keyframes blink{50%{opacity:0}}
 
 /* 按钮 */
-.btn{position:relative;overflow:hidden;padding:13px 28px;border-radius:8px;font-weight:600;font-size:14px;transition:all var(--transition);letter-spacing:.3px}
+.btn{position:relative;overflow:hidden;padding:13px 28px;border-radius:8px;font-weight:600;font-size:14px;transition:all var(--transition);letter-spacing:.3px;cursor:pointer}
 .btn-primary{background:var(--text);color:#fff}
 .btn-primary:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(107,141,181,.25)}
 .btn-outline{background:transparent;color:var(--text);border:1.5px solid rgba(30,41,59,.15)}
@@ -99,27 +94,31 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 @keyframes rippleEffect{to{transform:scale(4);opacity:0}}
 
 /* Hero 视觉装饰 */
-.hero-visual{position:relative;display:flex;align-items:center;justify-content:center;height:440px}
+.hero-visual{position:relative;display:flex;align-items:center;justify-content:center;height:440px;
+  will-change:transform;contain:layout style}
+.hero-visual *{pointer-events:none}
 .hero-gradient-orb{width:260px;height:260px;border-radius:50%;
   background:linear-gradient(135deg,rgba(141,167,196,.25),rgba(196,149,128,.18),rgba(141,167,196,.1));
   position:relative;z-index:1;box-shadow:0 0 120px rgba(141,167,196,.15);
-  animation:breathe 6s ease-in-out infinite}
-@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-.hero-ring{position:absolute;border-radius:50%;border:1px solid rgba(141,167,196,.2);animation:spinRing 40s linear infinite}
+  animation:breathe 6s ease-in-out infinite;will-change:transform;transform:translate3d(0,0,0)}
+@keyframes breathe{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(0,0,0) scale(1.04)}}
+.hero-ring{position:absolute;border-radius:50%;border:1px solid rgba(141,167,196,.2);animation:spinRing 40s linear infinite;
+  will-change:transform;transform:translate3d(0,0,0)}
 .hero-ring:nth-child(2){width:340px;height:340px}
 .hero-ring:nth-child(3){width:390px;height:390px;animation-duration:50s;animation-direction:reverse}
 .hero-ring:nth-child(4){width:200px;height:200px;border-style:dashed;animation-duration:28s;opacity:.15}
 @keyframes spinRing{to{transform:rotate(360deg)}}
 .hero-float{position:absolute;border-radius:6px;background:rgba(255,255,255,.7);
-  box-shadow:0 2px 8px rgba(110,126,150,.06);animation:floatBlock 6s ease-in-out infinite}
+  box-shadow:0 2px 8px rgba(110,126,150,.06);animation:floatBlock 6s ease-in-out infinite;
+  will-change:transform;transform:translate3d(0,0,0)}
 .hero-float:nth-child(6){width:44px;height:44px;top:8%;left:4%;animation-delay:0s;border-radius:12px}
 .hero-float:nth-child(7){width:30px;height:30px;bottom:15%;right:12%;animation-delay:2s;border-radius:8px}
 .hero-float:nth-child(8){width:22px;height:22px;top:52%;right:4%;animation-delay:4s;border-radius:5px}
-@keyframes floatBlock{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes floatBlock{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-10px,0)}}
 
 /* 火花 */
-.sparkle{position:absolute;pointer-events:none;animation:sparkleAnim 1.2s ease-out forwards}
-@keyframes sparkleAnim{0%{transform:translate(0,0) scale(1);opacity:.8}100%{transform:translate(var(--sx),var(--sy)) scale(0);opacity:0}}
+.sparkle{position:absolute;pointer-events:none;animation:sparkleAnim 1s ease-out forwards}
+@keyframes sparkleAnim{0%{transform:translate3d(0,0,0) scale(1);opacity:.8}100%{transform:translate3d(var(--sx),var(--sy),0) scale(0);opacity:0}}
 
 /* ===== Section 通用 ===== */
 .section{padding:100px 0;position:relative;z-index:1}
@@ -129,43 +128,44 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .section-line{width:36px;height:2px;background:linear-gradient(90deg,var(--accent),var(--warm));margin-bottom:20px;border-radius:1px}
 .section-subtitle{font-size:15px;color:var(--text2);max-width:480px}
 
-/* ===== Works - 整洁网格 ===== */
+/* ===== Works ===== */
 .filter-bar{display:flex;gap:8px;margin-bottom:48px;flex-wrap:wrap}
 .filter-btn{padding:8px 20px;border-radius:6px;font-size:13px;font-weight:500;color:var(--text2);
-  background:transparent;border:1px solid rgba(141,167,196,.2);transition:all var(--transition)}
+  background:transparent;border:1px solid rgba(141,167,196,.2);transition:all var(--transition);cursor:pointer}
 .filter-btn:hover{border-color:var(--accent);color:var(--accent2)}
 .filter-btn.active{background:var(--text);color:#fff;border-color:var(--text)}
 .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .portfolio-item{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;
-  background:var(--surface);border:1px solid var(--border);transition:all var(--transition);cursor:pointer}
+  background:var(--surface);border:1px solid var(--border);transition:all var(--transition);cursor:pointer;
+  transform:translate3d(0,0,0);will-change:transform}
 .portfolio-item:nth-child(1){grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
-.portfolio-item:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:rgba(141,167,196,.4)}
+.portfolio-item:hover{transform:translate3d(0,-4px,0);box-shadow:var(--shadow-lg);border-color:rgba(141,167,196,.4)}
 .portfolio-item.hidden{display:none}
 .portfolio-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;
   font-size:52px;color:rgba(141,167,196,.15);background:linear-gradient(160deg,rgba(141,167,196,.04),rgba(196,149,128,.02));
-  transition:all var(--transition)}
+  transition:transform var(--transition)}
 .portfolio-item:hover .portfolio-placeholder{transform:scale(1.05)}
 .portfolio-overlay{position:absolute;inset:0;
   background:linear-gradient(to top,rgba(30,41,59,.92),transparent 45%);
   display:flex;flex-direction:column;justify-content:flex-end;padding:28px;
-  opacity:0;transition:all var(--transition)}
+  opacity:0;transition:opacity var(--transition)}
 .portfolio-item:hover .portfolio-overlay{opacity:1}
 .portfolio-overlay h3{color:#fff;font-size:18px;font-weight:600;margin-bottom:6px}
 .portfolio-overlay span{color:rgba(255,255,255,.6);font-size:12px;letter-spacing:1px}
-.portfolio-overlay .hint{font-size:11px;color:rgba(255,255,255,.4);margin-top:8px;opacity:0;transition:all .3s .05s}
+.portfolio-overlay .hint{font-size:11px;color:rgba(255,255,255,.4);margin-top:8px;opacity:0;transition:opacity .3s .05s}
 .portfolio-item:hover .hint{opacity:1}
 
 /* ===== Modal ===== */
-.modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(30,41,59,.4);backdrop-filter:blur(8px);
+.modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(30,41,59,.4);
   display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .35s}
 .modal-overlay.open{opacity:1;pointer-events:auto}
 .modal{background:#fff;border-radius:var(--radius-lg);max-width:640px;width:100%;max-height:85vh;overflow-y:auto;
   box-shadow:var(--shadow-lg);border:1px solid var(--border);padding:44px;position:relative;
-  transform:translateY(16px);transition:transform .35s}
-.modal-overlay.open .modal{transform:translateY(0)}
+  transform:translate3d(0,16px,0);transition:transform .35s}
+.modal-overlay.open .modal{transform:translate3d(0,0,0)}
 .modal-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;
   background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:18px;
-  color:var(--text2);transition:all var(--transition)}
+  color:var(--text2);transition:all var(--transition);cursor:pointer}
 .modal-close:hover{background:var(--text);color:#fff}
 .modal-img{width:100%;height:220px;background:linear-gradient(160deg,rgba(141,167,196,.06),rgba(196,149,128,.04));
   border-radius:8px;display:flex;align-items:center;justify-content:center;
@@ -175,7 +175,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .modal .modal-tags span{padding:5px 12px;background:rgba(141,167,196,.08);color:var(--accent2);border-radius:6px;font-size:11px;font-weight:500}
 .modal p{color:var(--text2);line-height:1.85;font-size:14px}
 
-/* ===== About - 简洁留白 ===== */
+/* ===== About ===== */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
 .about-visual{display:flex;align-items:center;justify-content:center;position:relative;min-height:340px}
 .about-center{width:220px;height:220px;position:relative;z-index:1}
@@ -184,9 +184,12 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   box-shadow:0 8px 40px rgba(141,167,196,.2);
   display:flex;align-items:center;justify-content:center;font-size:60px;color:#fff;transition:transform .4s}
 .about-gradient:hover{transform:scale(1.04)}
-.about-ring-outer{position:absolute;inset:-20px;border-radius:50%;border:1px solid rgba(141,167,196,.2);animation:spinRing 35s linear infinite;pointer-events:none}
-.about-ring-inner{position:absolute;inset:20px;border-radius:50%;border:1px dashed rgba(141,167,196,.15);animation:spinRing 28s linear infinite reverse;pointer-events:none}
-.about-dot{position:absolute;border-radius:50%;background:var(--warm);animation:floatBlock 5s ease-in-out infinite;pointer-events:none}
+.about-ring-outer{position:absolute;inset:-20px;border-radius:50%;border:1px solid rgba(141,167,196,.2);
+  animation:spinRing 35s linear infinite;pointer-events:none;will-change:transform;transform:translate3d(0,0,0)}
+.about-ring-inner{position:absolute;inset:20px;border-radius:50%;border:1px dashed rgba(141,167,196,.15);
+  animation:spinRing 28s linear infinite reverse;pointer-events:none;will-change:transform;transform:translate3d(0,0,0)}
+.about-dot{position:absolute;border-radius:50%;background:var(--warm);animation:floatBlock 5s ease-in-out infinite;
+  pointer-events:none;will-change:transform;transform:translate3d(0,0,0)}
 .about-dot:nth-child(4){width:10px;height:10px;top:-5px;left:30%;animation-delay:0s}
 .about-dot:nth-child(5){width:7px;height:7px;bottom:10px;right:25%;animation-delay:2s;background:var(--accent)}
 .about-dot:nth-child(6){width:5px;height:5px;top:45%;right:-8px;animation-delay:4s;background:var(--accent2)}
@@ -199,8 +202,9 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 /* ===== Contact ===== */
 .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .contact-card{padding:36px 24px;border-radius:var(--radius);text-align:center;
-  background:var(--surface);border:1px solid var(--border);transition:all var(--transition)}
-.contact-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:rgba(141,167,196,.3)}
+  background:var(--surface);border:1px solid var(--border);transition:all var(--transition);
+  cursor:pointer}
+.contact-card:hover{transform:translate3d(0,-4px,0);box-shadow:var(--shadow);border-color:rgba(141,167,196,.3)}
 .contact-icon{font-size:28px;margin-bottom:16px;color:var(--accent2)}
 .contact-card h4{font-size:15px;font-weight:600;margin-bottom:8px}
 .contact-card p{font-size:13px;color:var(--text2);line-height:1.6}
@@ -226,30 +230,33 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 /* ===== 回顶部 ===== */
 .back-to-top{position:fixed;bottom:28px;right:28px;z-index:99;width:44px;height:44px;border-radius:50%;
   background:#fff;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;
-  font-size:16px;color:var(--text);opacity:0;transform:translateY(16px);transition:all var(--transition);
-  box-shadow:var(--shadow-sm)}
-.back-to-top.visible{opacity:1;transform:translateY(0)}
+  font-size:16px;color:var(--text);opacity:0;transform:translate3d(0,16px,0);transition:all var(--transition);
+  box-shadow:var(--shadow-sm);cursor:pointer}
+.back-to-top.visible{opacity:1;transform:translate3d(0,0,0)}
 .back-to-top:hover{background:var(--text);color:#fff;border-color:var(--text)}
 
-/* ===== 动画 ===== */
-.fade-in{opacity:0;transform:translateY(24px);transition:all .7s cubic-bezier(.22,.61,.36,1)}
-.fade-in.visible{opacity:1;transform:translateY(0)}
+/* ===== 入场动画 ===== */
+.fade-in{opacity:0;transform:translate3d(0,24px,0);transition:all .7s cubic-bezier(.22,.61,.36,1)}
+.fade-in.visible{opacity:1;transform:translate3d(0,0,0)}
 .d1{transition-delay:.05s}.d2{transition-delay:.1s}.d3{transition-delay:.15s}.d4{transition-delay:.2s}
+
+/* ===== 性能提示 ===== */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
 
 /* ===== 响应式 ===== */
 @media(max-width:900px){
   .hero-grid{grid-template-columns:1fr;gap:40px}
   .hero h1{font-size:36px}.hero-visual{display:none}
-  .portfolio-grid{grid-template-columns:1fr 1fr}.portfolio-item:nth-child(1){grid-column:span 2;aspect-ratio:16/9}
+  .portfolio-grid{grid-template-columns:repeat(2,1fr)}.portfolio-item:nth-child(1){grid-column:span 2;aspect-ratio:16/9}
   .about-grid{grid-template-columns:1fr;gap:48px}
   .contact-grid{grid-template-columns:1fr}
   .section{padding:70px 0}
-  body{cursor:auto}.cursor,.cursor-dot,.cursor-ring,.cursor-trail{display:none}
-  button{cursor:pointer}.nav-toggle{cursor:pointer}
 }
 @media(max-width:600px){
   .nav-links{display:none;position:fixed;top:var(--nav-height);left:0;right:0;
-    background:rgba(243,245,248,.96);backdrop-filter:blur(16px);flex-direction:column;
+    background:rgba(243,245,248,.98);flex-direction:column;
     padding:12px 24px;box-shadow:var(--shadow)}
   .nav-links.open{display:flex}.nav-links a{padding:12px 0;border-bottom:1px solid var(--border)}
   .nav-toggle{display:flex}
@@ -258,19 +265,12 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   .container{padding:0 20px}
   .about-visual{min-height:240px}
   .about-center{width:160px;height:160px}.about-gradient{font-size:44px}
-  body{cursor:auto}.cursor,.cursor-dot,.cursor-ring,.cursor-trail{display:none}
 }
 </style>
 </head>
 <body>
 
-<!-- 光标 -->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-dot" id="cursorDot"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-<div class="cursor-trail" id="cursorTrail"></div>
-
-<!-- 背景 -->
+<!-- 背景（纯CSS，零JS开销） -->
 <div class="bg-mesh"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
 <div class="scroll-progress" id="scrollProgress"></div>
 
@@ -442,58 +442,54 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 </div>
 
 <script>
-/* ===== 自定义光标 ===== */
-const cursor=document.getElementById('cursor'),cursorDot=document.getElementById('cursorDot'),cursorRing=document.getElementById('cursorRing'),cursorTrail=document.getElementById('cursorTrail');
-let mx=0,my=0,cx=0,cy=0,rx=0,ry=0;
-const trailDots=[],maxTrail=10;
-for(let i=0;i<maxTrail;i++){const d=document.createElement('div');d.className='trail-dot';d.style.cssText=`width:${5-i*.35}px;height:${5-i*.35}px;opacity:${.18-i*.012}`;cursorTrail.appendChild(d);trailDots.push({el:d,x:0,y:0})}
+/* ============================================
+   性能优化核心：所有鼠标事件通过 rAF 节流
+   单帧内批量更新 → 避免布局抖动
+   ============================================ */
 
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
-const hoverEls=document.querySelectorAll('a,button,.portfolio-item,.contact-card,.skill-tags span,.filter-btn');
-hoverEls.forEach(el=>{
-  el.addEventListener('mouseenter',()=>{cursor.classList.add('hover');cursorRing.classList.add('hover')});
-  el.addEventListener('mouseleave',()=>{cursor.classList.remove('hover');cursorRing.classList.remove('hover')});
-});
-
-function animCursor(){
-  cx+=(mx-cx)*.32;cy+=(my-cy)*.32;
-  rx+=(mx-rx)*.1;ry+=(my-ry)*.1;
-  cursor.style.left=cx+'px';cursor.style.top=cy+'px';
-  cursorDot.style.left=mx+'px';cursorDot.style.top=my+'px';
-  cursorRing.style.left=rx+'px';cursorRing.style.top=ry+'px';
-  let px=mx,py=my;
-  for(let i=0;i<trailDots.length;i++){const t=trailDots[i];t.x+=(px-t.x)*.2;t.y+=(py-t.y)*.2;t.el.style.left=t.x+'px';t.el.style.top=t.y+'px';px=t.x;py=t.y}
-  requestAnimationFrame(animCursor);
-}
-if(window.innerWidth>900) animCursor();
-
-/* ===== 进度条 ===== */
+/* ---- 进度条（rAF节流） ---- */
+let spRaf=null;
 const sp=document.getElementById('scrollProgress');
-window.addEventListener('scroll',()=>{sp.style.width=(window.scrollY/(document.documentElement.scrollHeight-window.innerHeight)*100)+'%'});
+window.addEventListener('scroll',()=>{
+  if(!spRaf) spRaf=requestAnimationFrame(()=>{
+    const pct=window.scrollY/(document.documentElement.scrollHeight-window.innerHeight)*100;
+    sp.style.width=pct+'%';spRaf=null;
+  });
+},{passive:true});
 
-/* ===== 回顶部 ===== */
+/* ---- 回顶部 ---- */
 const btt=document.getElementById('backToTop');
-window.addEventListener('scroll',()=>{btt.classList.toggle('visible',window.scrollY>500)});
+window.addEventListener('scroll',()=>{
+  btt.classList.toggle('visible',window.scrollY>500);
+},{passive:true});
 btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 
-/* ===== 导航 ===== */
+/* ---- 导航滚动效果 ---- */
 const nav=document.getElementById('nav');
-window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>10)});
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>10);
+},{passive:true});
+
+/* ---- 汉堡菜单 ---- */
 const nt=document.getElementById('navToggle'),nl=document.getElementById('navLinks');
 nt.addEventListener('click',()=>{nl.classList.toggle('open');nt.classList.toggle('open')});
+
+/* ---- 导航高亮 ---- */
 const secs=document.querySelectorAll('section[id]'),navAs=document.querySelectorAll('.nav-links a');
 window.addEventListener('scroll',()=>{
   let cur='';
-  secs.forEach(s=>{if(window.scrollY>=s.offsetTop-120) cur=s.getAttribute('id')});
-  navAs.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+cur)});
-});
+  secs.forEach(s=>{if(window.scrollY>=s.offsetTop-120)cur=s.getAttribute('id')});
+  navAs.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+},{passive:true});
 
-/* ===== 入场动画 ===== */
+/* ---- 入场动画 ---- */
 const fades=document.querySelectorAll('.fade-in');
-const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:.1});
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+},{threshold:.1});
 fades.forEach(el=>obs.observe(el));
 
-/* ===== 打字机 ===== */
+/* ---- 打字机 ---- */
 const tw=document.getElementById('typewriter');
 const phrases=['专注品牌视觉设计','热爱创意与排版','探索数字交互的可能'];
 let pi=0,ci=0,del=false;
@@ -508,19 +504,19 @@ function typeLoop(){
 }
 typeLoop();
 
-/* ===== 数字滚动 ===== */
+/* ---- 数字滚动 ---- */
 let sa=false;
 function animStats(){
-  if(sa) return;
+  if(sa)return;
   const nums=document.querySelectorAll('.hero-stat .num');
   let done=true;
   nums.forEach(n=>{const t=+n.dataset.target,c=+n.textContent;if(c<t){n.textContent=Math.min(c+Math.ceil(t/22),t);done=false}});
-  if(!done) requestAnimationFrame(animStats);else sa=true;
+  if(!done)requestAnimationFrame(animStats);else sa=true;
 }
 const ho=new IntersectionObserver(es=>{if(es[0].isIntersecting){animStats();ho.unobserve(es[0].target)}},{threshold:.3});
 ho.observe(document.getElementById('heroSection'));
 
-/* ===== 水波纹 ===== */
+/* ---- 水波纹 ---- */
 document.querySelectorAll('.btn').forEach(b=>{
   b.addEventListener('click',function(e){
     const r=document.createElement('span');r.className='ripple';
@@ -531,40 +527,55 @@ document.querySelectorAll('.btn').forEach(b=>{
   });
 });
 
-/* ===== Hero 3D视差 ===== */
+/* ---- Hero 视差（rAF节流） ---- */
 const hv=document.getElementById('heroVisual');
 if(hv&&window.innerWidth>900){
+  let pxRaf=null,px=0,py=0;
   document.addEventListener('mousemove',e=>{
-    const x=(e.clientX/window.innerWidth-.5)*16,y=(e.clientY/window.innerHeight-.5)*16;
-    hv.style.transform=`perspective(700px) rotateY(${x}deg) rotateX(${-y}deg)`;
-  });
+    px=(e.clientX/window.innerWidth-.5)*12;
+    py=(e.clientY/window.innerHeight-.5)*12;
+    if(!pxRaf) pxRaf=requestAnimationFrame(()=>{
+      hv.style.transform='perspective(700px) rotateY('+px+'deg) rotateX('+(-py)+'deg)';
+      pxRaf=null;
+    });
+  },{passive:true});
 }
 
-/* ===== 作品3D倾斜 ===== */
-document.querySelectorAll('.portfolio-item').forEach(card=>{
+/* ---- 作品卡片倾斜（rAF节流） ---- */
+const pCards=document.querySelectorAll('.portfolio-item');
+pCards.forEach(card=>{
+  let cardRaf=null;
   card.addEventListener('mousemove',function(e){
-    if(window.innerWidth<=900) return;
+    if(window.innerWidth<=900)return;
     const re=this.getBoundingClientRect();
     const x=(e.clientX-re.left)/re.width-.5,y=(e.clientY-re.top)/re.height-.5;
-    this.style.transform=`perspective(600px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`;
+    // 缓存this引用
+    const self=this;
+    if(!cardRaf) cardRaf=requestAnimationFrame(()=>{
+      self.style.transform='perspective(600px) rotateY('+(x*6)+'deg) rotateX('+(-y*6)+'deg) translate3d(0,-4px,0)';
+      cardRaf=null;
+    });
   });
-  card.addEventListener('mouseleave',function(){this.style.transform=''});
+  card.addEventListener('mouseleave',function(){this.style.transform='';cardRaf=null});
 });
 
-/* ===== 火花 ===== */
+/* ---- 火花粒子（减少粒子数） ---- */
 if(hv&&window.innerWidth>900){
   hv.addEventListener('click',function(e){
     const re=this.getBoundingClientRect();
     const cx=e.clientX-re.left,cy=e.clientY-re.top;
-    for(let i=0;i<10;i++){
+    const frag=document.createDocumentFragment();
+    for(let i=0;i<6;i++){
       const sp=document.createElement('div');sp.className='sparkle';
-      sp.style.cssText=`left:${cx}px;top:${cy}px;width:5px;height:5px;border-radius:50%;background:hsl(${Math.random()*50+190},45%,68%);--sx:${(Math.random()-.5)*60}px;--sy:${(Math.random()-.5)*60}px`;
-      this.appendChild(sp);setTimeout(()=>sp.remove(),1200);
+      sp.style.cssText='left:'+cx+'px;top:'+cy+'px;width:4px;height:4px;border-radius:50%;background:hsl('+(Math.random()*50+190)+',45%,68%);--sx:'+((Math.random()-.5)*50)+'px;--sy:'+((Math.random()-.5)*50)+'px';
+      frag.appendChild(sp);
     }
+    this.appendChild(frag);
+    setTimeout(()=>{this.querySelectorAll('.sparkle').forEach(s=>s.remove())},1000);
   });
 }
 
-/* ===== 筛选 ===== */
+/* ---- 筛选 ---- */
 const fbs=document.querySelectorAll('.filter-btn'),its=document.querySelectorAll('.portfolio-item');
 fbs.forEach(b=>{
   b.addEventListener('click',()=>{
@@ -577,7 +588,7 @@ fbs.forEach(b=>{
   });
 });
 
-/* ===== 弹窗 ===== */
+/* ---- 弹窗 ---- */
 const pData={
   '1':{title:'品牌视觉识别系统',tags:['品牌设计','VI系统'],desc:'为某新消费品牌打造了完整的视觉识别系统，包括Logo设计、色彩体系、字体规范及应用延展。从品牌理念出发，通过几何语言传达简洁、温暖、可靠的品牌调性。'},
   '2':{title:'城市文化推广海报',tags:['海报设计','城市文化'],desc:'以武汉城市文化为灵感来源，提取黄鹤楼、长江、樱花等城市符号进行解构重组。运用色彩对比与几何构图，呈现城市传统与现代交融的独特气质。'},
@@ -589,14 +600,14 @@ const mo=document.getElementById('modalOverlay'),mc=document.getElementById('mod
 const mti=document.getElementById('modalTitle'),mtg=document.getElementById('modalTags'),md=document.getElementById('modalDesc');
 its.forEach(item=>{
   item.addEventListener('click',()=>{
-    const id=item.dataset.id,data=pData[id];if(!data) return;
-    mti.textContent=data.title;mtg.innerHTML=data.tags.map(t=>`<span>${t}</span>`).join('');md.textContent=data.desc;
+    const id=item.dataset.id,data=pData[id];if(!data)return;
+    mti.textContent=data.title;mtg.innerHTML=data.tags.map(t=>'<span>'+t+'</span>').join('');md.textContent=data.desc;
     mo.classList.add('open');document.body.style.overflow='hidden';
   });
 });
 mc.addEventListener('click',closeModal);
-mo.addEventListener('click',e=>{if(e.target===mo) closeModal()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape') closeModal()});
+mo.addEventListener('click',e=>{if(e.target===mo)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 function closeModal(){mo.classList.remove('open');document.body.style.overflow=''}
 </script>
 </body>
