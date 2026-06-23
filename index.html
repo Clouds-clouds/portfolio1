@@ -97,7 +97,7 @@ body::before{content:'';position:fixed;top:0;right:0;bottom:0;left:0;pointer-eve
 @keyframes rippleEffect{to{transform:scale(4);opacity:0}}
 
 /* Hero 视觉装饰 */
-.hero-visual{position:relative;display:flex;align-items:center;justify-content:center;height:440px;contain:layout style}
+.hero-visual{position:relative;display:flex;align-items:center;justify-content:center;height:440px;contain:layout style;will-change:transform;transform:translate3d(0,0,0)}
 .hero-visual *{pointer-events:none}
 .hero-gradient-orb{width:260px;height:260px;border-radius:50%;
   background:linear-gradient(135deg,rgba(141,167,196,.25),rgba(196,149,128,.18),rgba(141,167,196,.1));
@@ -555,41 +555,64 @@ document.querySelectorAll('.btn').forEach(function(b){
   });
 });
 
-/* ---- Hero 视差倾斜（只在大屏，rAF 节流） ---- */
+/* ---- 鼠标交互引擎：统一单 handler + 缓存 rect，避免 mousemove 时强制回流 ---- */
 var hv=document.getElementById('heroVisual');
-var pxRaf=null,px=0,py=0;
-if(hv&&window.innerWidth>900){
-  document.addEventListener('mousemove',function(e){
-    px=(e.clientX/window.innerWidth-.5)*12;
-    py=(e.clientY/window.innerHeight-.5)*12;
-    if(!pxRaf)pxRaf=requestAnimationFrame(function(){
-      hv.style.transform='perspective(700px) rotateY('+px+'deg) rotateX('+(-py)+'deg)';
-      pxRaf=null;
-    });
-  },{passive:true});
-  // 窗口大小变化时重设
+var pCards=document.querySelectorAll('.portfolio-item');
+var activeCard=null;                // 当前 hover 的卡片
+var cardRects=[];                   // 缓存所有卡片 rect
+var mouseRaf=null;                  // 统一 rAF 锁
+var mx=0,my=0;                      // 归一化鼠标坐标 [-0.5, 0.5]
+var rx=0,ry=0;                      // 归一化卡片内坐标（缓存）
+var isLarge=window.innerWidth>900;
+
+// 缓存所有卡片 rect（scroll/resize 时更新，mousemove 直接读缓存）
+function cacheCardRects(){
+  if(!isLarge)return;
+  cardRects=[];
+  for(var i=0;i<pCards.length;i++){cardRects.push(pCards[i].getBoundingClientRect())}
+}
+if(isLarge){
+  window.addEventListener('scroll',cacheCardRects,{passive:true});
   window.addEventListener('resize',function(){
-    if(window.innerWidth<=900&&hv.style.transform)hv.style.transform='';
+    isLarge=window.innerWidth>900;
+    if(!isLarge){if(hv)hv.style.transform='';for(var i=0;i<pCards.length;i++)pCards[i].style.transform=''}
+    else cacheCardRects();
   },{passive:true});
+  cacheCardRects(); // 初始缓存
 }
 
-/* ---- 作品卡片倾斜（保留完整创意交互，rAF 节流） ---- */
-var pCards=document.querySelectorAll('.portfolio-item');
+// 统一 mousemove handler —— 只有一处在帧内写 DOM
+document.addEventListener('mousemove',function(e){
+  mx=(e.clientX/window.innerWidth-.5)*10;
+  my=(e.clientY/window.innerHeight-.5)*10;
+  // 实时计算卡片内坐标（不调 getBoundingClientRect，读缓存 rect）
+  if(activeCard!==null&&cardRects[activeCard.idx]){
+    var r=cardRects[activeCard.idx];
+    rx=(e.clientX-r.left)/r.width-.5;
+    ry=(e.clientY-r.top)/r.height-.5;
+  }
+  if(!mouseRaf)mouseRaf=requestAnimationFrame(applyMouseTransforms);
+},{passive:true});
+
+// 卡片 hover 跟踪
 for(var ci=0;ci<pCards.length;ci++){
-  (function(card){
-    var cardRaf=null,cardHover=false;
-    card.addEventListener('mouseenter',function(){cardHover=true});
-    card.addEventListener('mousemove',function(e){
-      if(!cardHover||window.innerWidth<=900)return;
-      var re=card.getBoundingClientRect();
-      var x=(e.clientX-re.left)/re.width-.5,y=(e.clientY-re.top)/re.height-.5;
-      if(!cardRaf)cardRaf=requestAnimationFrame(function(){
-        card.style.transform='perspective(600px) rotateY('+(x*6)+'deg) rotateX('+(-y*6)+'deg) translate3d(0,-4px,0)';
-        cardRaf=null;
-      });
-    });
-    card.addEventListener('mouseleave',function(){cardHover=false;card.style.transform='';cardRaf=null});
-  })(pCards[ci]);
+  (function(card,idx){
+    card.idx=idx;
+    card.addEventListener('mouseenter',function(){if(isLarge){activeCard=card;cacheCardRects()}});
+    card.addEventListener('mouseleave',function(){activeCard=null;card.style.transform=''});
+  })(pCards[ci],ci);
+}
+
+function applyMouseTransforms(){
+  mouseRaf=null;
+  // Hero 视差
+  if(hv&&isLarge){
+    hv.style.transform='perspective(600px) rotateY('+mx+'deg) rotateX('+(-my)+'deg)';
+  }
+  // 当前 hover 的卡片倾斜
+  if(activeCard&&isLarge){
+    activeCard.style.transform='perspective(500px) rotateY('+(rx*5)+'deg) rotateX('+(-ry*5)+'deg) translate3d(0,-4px,0)';
+  }
 }
 
 /* ---- 火花粒子 —— 用 transition 替代 @keyframes 中的 var()，全浏览器兼容 ---- */
